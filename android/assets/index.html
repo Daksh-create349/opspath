@@ -4389,18 +4389,6 @@
           ` : ''}
         </div>
 
-        <!-- Android Jetpack Compose Architecture Card -->
-        <div class="surface-elevated rounded-3xl p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">Native Android Blueprint</h3>
-            <span class="text-xs px-2 py-0.5 rounded-md surface-tonal-primary font-semibold">120fps Stack</span>
-          </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            This app already uses Material 3 motion curves & GPU compositor layers. Ready to port to an APK? Tap below to view the Kotlin + Jetpack Compose + Room DB blueprint.
-          </p>
-          <button type="button" id="open-android-blueprint" class="ripple-host w-full min-h-[42px] rounded-2xl surface-tonal-primary font-semibold text-xs">View Compose Architecture</button>
-        </div>
-
         <!-- Learning Preferences -->
         <div class="surface-elevated rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -4469,7 +4457,6 @@
         openVideoSheet(vidId, Number(secStr) || 0);
       }));
       el.querySelectorAll('[data-copy-cmd]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copyCmd)));
-      el.querySelector('#open-android-blueprint').addEventListener('click', openAndroidBlueprintSheet);
 
       el.querySelector('#export-json-btn').addEventListener('click', () => {
         const jsonStr = JSON.stringify(state, null, 2);
@@ -4563,39 +4550,6 @@
             });
           }
         });
-      });
-    }
-
-    function openAndroidBlueprintSheet() {
-      openSheet({
-        title: 'OpsPath v2.0.0 · Native Android Map',
-        center: true,
-        bodyHtml: `
-          <div class="space-y-3 text-xs leading-relaxed">
-            <p class="text-[var(--muted-foreground)]">Recommended native Android architecture if you want to build OpsPath as a Play Store APK:</p>
-            <div class="cmd-box p-3 whitespace-pre-wrap">app/src/main/java/dev/opspath/
-├─ data/local/       # Room DB + DataStore Prefs
-├─ data/repository/  # Offline-first Flow repos
-├─ domain/model/     # Phase, Topic, Todo, Flashcard
-├─ ui/theme/         # Material 3 Dynamic Color
-├─ ui/navigation/    # Compose Navigation 3 + shared axis
-├─ ui/home/          # Focus Timer + Progress Ring
-├─ ui/roadmap/       # LazyColumn + AnimatedVisibility
-├─ ui/tasks/         # Swipe-to-dismiss + ModalBottomSheet
-├─ ui/arsenal/       # FlipCard (graphicsLayer rotationY)
-└─ ui/profile/       # Canvas charts + JSON SAF backup</div>
-            <div class="space-y-1.5">
-              <div class="font-bold text-sm">120fps Performance Checklist</div>
-              <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-                <li>Enable Baseline Profiles + R8 release build (huge startup & frame boost).</li>
-                <li>Use <code>Immutable</code> / <code>@Stable</code> models and stable <code>key</code> lambdas in every <code>LazyColumn</code>.</li>
-                <li>Animate transforms via <code>graphicsLayer { }</code> to avoid recomposition on every frame.</li>
-                <li>Keep <code>WindowCompat.setDecorFitsSystemWindows(window, false)</code> for edge-to-edge Android 15+.</li>
-                <li>Use <code>HapticFeedbackType.TextHandleMove</code> on todo/topic completion checks.</li>
-              </ul>
-            </div>
-          </div>
-        `
       });
     }
 
