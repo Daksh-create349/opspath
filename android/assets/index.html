@@ -3,64 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="OpsPath — Android Material 3 mobile-first DevOps 0 to Hero roadmap, todo tracker, CLI cheat sheet, flashcards, quiz arena, and capstone lab builder." />
-  <title>OpsPath — DevOps 0 to Hero</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b82f6'/%3E%3Cpath d='M8 22l6-6-6-6M16 24h8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://img.youtube.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="description" content="OpsPath — Offline-first DevOps engineering tutor, interactive roadmap, Udemy-style timestamped video notes, CLI reference, flashcards, and quizzes." />
+  <title>OpsPath — DevOps Engineering Tutor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Cpath d='M8 22l6-6-6-6M16 24h8' stroke='%23052E16' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script src="tailwindcss.min.js"></script>
   <style id="opspath-native-theme">
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      /* Default: Deep Midnight Material 3 Dark (matches OpsPath logo) */
-      --background: #0B111C;
-      --content: #0B111C;
-      --card: #121A2A;
-      --sidebar: #0E1525;
-      --border: #233046;
-      --card-border: #233046;
-      --foreground: #EBF1FA;
-      --muted-foreground: #8FA3BF;
-      --placeholder: #62748E;
-      --code-foreground: #67E8F9;
-      --primary: #38BDF8;
-      --primary-foreground: #061421;
-      --secondary: #1A253A;
-      --secondary-foreground: #EBF1FA;
-      --accent: #22D3EE;
-      --link: #7DD3FC;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --error: #F87171;
-      --chart-1: #38BDF8;
-      --chart-2: #22D3EE;
-      --chart-3: #34D399;
-      --chart-4: #FBBF24;
-      --chart-5: #FB7185;
-      --chart-6: #2DD4BF;
+      /* Obsidian Studio — restrained, high-contrast engineering dark theme */
+      --background: #0C0D0F;
+      --content: #0C0D0F;
+      --card: #14161A;
+      --sidebar: #101215;
+      --border: #23262E;
+      --card-border: #23262E;
+      --foreground: #F2F4F7;
+      --muted-foreground: #8E95A2;
+      --placeholder: #5C6370;
+      --code-foreground: #6EE7B7;
+      --primary: #10B981;
+      --primary-foreground: #052E16;
+      --secondary: #1B1E24;
+      --secondary-foreground: #F2F4F7;
+      --accent: #34D399;
+      --link: #34D399;
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --error: #EF4444;
+      --chart-1: #10B981;
+      --chart-2: #34D399;
+      --chart-3: #22C55E;
+      --chart-4: #F59E0B;
+      --chart-5: #F43F5E;
+      --chart-6: #14B8A6;
     }
     html.light {
-      --background: #F4F7FB;
-      --content: #F4F7FB;
+      /* Crisp Paper — editorial light theme */
+      --background: #F6F7F9;
+      --content: #F6F7F9;
       --card: #FFFFFF;
-      --sidebar: #EDF2F8;
-      --border: #DCE4F0;
-      --card-border: #DCE4F0;
-      --foreground: #0F172A;
-      --muted-foreground: #526277;
-      --placeholder: #8392A7;
-      --code-foreground: #0369A1;
-      --primary: #0284C7;
+      --sidebar: #EFEFF2;
+      --border: #E4E7EC;
+      --card-border: #E4E7EC;
+      --foreground: #0F1115;
+      --muted-foreground: #5E6673;
+      --placeholder: #8A92A0;
+      --code-foreground: #047857;
+      --primary: #059669;
       --primary-foreground: #FFFFFF;
-      --secondary: #E6EDF6;
-      --secondary-foreground: #0F172A;
-      --accent: #0891B2;
-      --link: #0284C7;
-      --success: #059669;
+      --secondary: #ECEEF2;
+      --secondary-foreground: #0F1115;
+      --accent: #047857;
+      --link: #047857;
+      --success: #16A34A;
       --warning: #D97706;
       --error: #DC2626;
-      --chart-1: #0284C7;
-      --chart-2: #0891B2;
-      --chart-3: #059669;
+      --chart-1: #059669;
+      --chart-2: #10B981;
+      --chart-3: #16A34A;
       --chart-4: #D97706;
       --chart-5: #E11D48;
       --chart-6: #0D9488;
@@ -135,8 +138,56 @@
     .surface-elevated {
       background: var(--card);
       border: 1px solid var(--border);
-      box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 5%, transparent),
-                  0 6px 18px color-mix(in srgb, var(--foreground) 4%, transparent);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--foreground) 3%, transparent);
+    }
+    /* Tighten puffy SaaS radii across app into crisp engineering geometry */
+    .rounded-3xl {
+      border-radius: 16px !important;
+    }
+    .rounded-2xl {
+      border-radius: 12px !important;
+    }
+    /* Sharp editorial headings */
+    h1, h2, h3 {
+      letter-spacing: -0.02em;
+    }
+    /* Crisp Udemy-style timestamp chips & notes timeline */
+    .ts-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms ease, transform 90ms ease;
+    }
+    .ts-chip:active {
+      transform: scale(0.95);
+    }
+    .ts-note-card {
+      background: color-mix(in srgb, var(--foreground) 3%, var(--background));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: border-color 140ms ease;
+    }
+    .ts-note-card:hover {
+      border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    }
+    .ts-composer {
+      background: color-mix(in srgb, var(--foreground) 2.5%, var(--background));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .ts-composer:focus-within {
+      border-color: var(--primary);
     }
     .surface-glass-bar {
       background: color-mix(in srgb, var(--background) 88%, transparent);
@@ -231,16 +282,16 @@
       margin: 0 auto;
       width: 100%;
       max-width: 500px;
-      border-radius: 28px;
-      padding: 6px;
+      border-radius: 18px;
+      padding: 5px 6px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       position: relative;
-      background: color-mix(in srgb, var(--card) 92%, transparent);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      background: color-mix(in srgb, var(--card) 94%, transparent);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
       border: 1px solid var(--border);
-      box-shadow: 0 10px 30px color-mix(in srgb, var(--foreground) 10%, transparent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       transition: max-width var(--m3-dur-med) var(--m3-ease-std);
     }
     .app-shell.wide-mode ~ .bottom-nav-wrap .bottom-nav,
@@ -544,9 +595,9 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 20px;
+      border-radius: 12px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #172742 0%, #0B111C 72%);
+      background: #07080A;
       border: 1px solid var(--border);
     }
     .video-stage iframe {
@@ -1999,11 +2050,76 @@
         openPhases: { p0: true },
         watchedVideos: {},
         videoNotes: {},
+        videoTimestamps: {}, // vidId -> [{ id, sec, text, createdAt }]
         lastVideoId: null,
         videoLangPref: 'all',
         onboarded: false,
         startLevel: 'zero'
       };
+    }
+
+    function stripProtoKeys(obj) {
+      if (!obj || typeof obj !== 'object') return obj;
+      if (Array.isArray(obj)) return obj.map(stripProtoKeys);
+      const clean = {};
+      for (const k of Object.keys(obj)) {
+        if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+        clean[k] = stripProtoKeys(obj[k]);
+      }
+      return clean;
+    }
+
+    function isValidYtId(id) {
+      return typeof id === 'string' && /^[a-zA-Z0-9_-]{11}$/.test(id);
+    }
+
+    function safeExternalUrl(url) {
+      try {
+        const u = new URL(String(url));
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function formatTimestamp(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function parseTimestamp(str) {
+      const raw = String(str || '').trim();
+      if (!raw) return 0;
+      if (/^\d+$/.test(raw)) return Math.min(86400, parseInt(raw, 10));
+      const parts = raw.split(':').map(p => parseInt(p, 10));
+      if (parts.some(n => !Number.isFinite(n) || n < 0)) return 0;
+      if (parts.length === 2) return Math.min(86400, parts[0] * 60 + parts[1]);
+      if (parts.length === 3) return Math.min(86400, parts[0] * 3600 + parts[1] * 60 + parts[2]);
+      return 0;
+    }
+
+    function sanitizeVideoTimestamps(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+      for (const [vidId, list] of Object.entries(raw)) {
+        if (vidId === '__proto__' || vidId === 'constructor' || vidId === 'prototype') continue;
+        if (!Array.isArray(list)) continue;
+        out[vidId] = list
+          .filter(n => n && typeof n === 'object' && typeof n.text === 'string' && n.text.trim())
+          .slice(0, 200)
+          .map((n, i) => ({
+            id: typeof n.id === 'string' ? n.id.slice(0, 48) : `tn_${Date.now()}_${i}`,
+            sec: Math.max(0, Math.min(86400, Math.floor(Number(n.sec) || 0))),
+            text: n.text.trim().slice(0, 1200),
+            createdAt: typeof n.createdAt === 'string' ? n.createdAt.slice(0, 40) : ''
+          }))
+          .sort((a, b) => a.sec - b.sec);
+      }
+      return out;
     }
 
     function loadState() {
@@ -2156,10 +2272,12 @@
     }
 
     function openExternalUrl(url) {
+      const safe = safeExternalUrl(url);
+      if (!safe) return;
       if (window.AndroidBridge && typeof window.AndroidBridge.openExternal === 'function') {
-        try { window.AndroidBridge.openExternal(url); return; } catch {}
+        try { window.AndroidBridge.openExternal(safe); return; } catch {}
       }
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(safe, '_blank', 'noopener,noreferrer');
     }
 
     function updateOfflineBanner() {
@@ -2256,7 +2374,7 @@
     }
 
     function getThumbUrl(ytId) {
-      return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+      return isValidYtId(ytId) ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : '';
     }
 
     function langLabel(lang) {
@@ -2596,6 +2714,10 @@
 
       el.querySelectorAll('[data-go-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goTab)));
       el.querySelectorAll('[data-open-topic]').forEach(b => b.addEventListener('click', () => openTopicSheet(b.dataset.openTopic)));
+      el.querySelectorAll('[data-open-video-ts]').forEach(b => b.addEventListener('click', () => {
+        const [vidId, secStr] = String(b.dataset.openVideoTs).split('|');
+        openVideoSheet(vidId, Number(secStr) || 0);
+      }));
       el.querySelectorAll('[data-open-video]').forEach(b => b.addEventListener('click', () => openVideoSheet(b.dataset.openVideo)));
       el.querySelectorAll('[data-open-video]').forEach(b => b.addEventListener('click', () => openVideoSheet(b.dataset.openVideo)));
       el.querySelectorAll('[data-send-lab]').forEach(b => b.addEventListener('click', () => sendLabToTodo(b.dataset.sendLab)));
@@ -2830,6 +2952,10 @@
         renderRoadmap();
       }));
       el.querySelectorAll('[data-open-topic]').forEach(b => b.addEventListener('click', () => openTopicSheet(b.dataset.openTopic)));
+      el.querySelectorAll('[data-open-video-ts]').forEach(b => b.addEventListener('click', () => {
+        const [vidId, secStr] = String(b.dataset.openVideoTs).split('|');
+        openVideoSheet(vidId, Number(secStr) || 0);
+      }));
       const resetBtn = el.querySelector('#reset-rm-filters');
       if (resetBtn) resetBtn.addEventListener('click', () => { roadmapFilter = 'all'; roadmapLevel = 'all'; roadmapQuery = ''; renderRoadmap(); });
     }
@@ -3505,46 +3631,104 @@
       if (rst) rst.addEventListener('click', () => { vidPhaseFilter = 'all'; vidLangFilter = 'all'; vidWatchFilter = 'all'; vidQuery = ''; renderVideos(container); });
     }
 
-    function openVideoSheet(vidId) {
+    // Live YouTube IFrame postMessage time tracker (used by Udemy-style timestamp notes)
+    let activeVideoCurrentSec = 0;
+    let activeVideoFrameWin = null;
+    window.addEventListener('message', (e) => {
+      if (!e.origin || (!e.origin.includes('youtube-nocookie.com') && !e.origin.includes('youtube.com'))) return;
+      try {
+        const msg = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (msg && msg.event === 'infoDelivery' && msg.info && typeof msg.info.currentTime === 'number') {
+          activeVideoCurrentSec = Math.floor(msg.info.currentTime);
+          const chip = document.getElementById('vs-live-ts-label');
+          if (chip) chip.textContent = formatTimestamp(activeVideoCurrentSec);
+        }
+      } catch {}
+    });
+
+    function openVideoSheet(vidId, initialStartSec = 0) {
       const v = VIDEO_MAP[vidId];
       if (!v) return;
       state.lastVideoId = vidId;
+      if (!state.videoTimestamps || typeof state.videoTimestamps !== 'object') state.videoTimestamps = {};
       saveState();
+      activeVideoCurrentSec = Math.max(0, Math.floor(Number(initialStartSec) || 0));
+      activeVideoFrameWin = null;
       const idx = VIDEOS.findIndex(x => x.id === vidId);
       const prevV = idx > 0 ? VIDEOS[idx - 1] : null;
       const nextV = idx < VIDEOS.length - 1 ? VIDEOS[idx + 1] : null;
       const ph = PHASES.find(p => p.id === v.phaseId);
       const isW = !!state.watchedVideos[vidId];
-      const ytUrl = `https://www.youtube.com/watch?v=${v.ytId}`;
-      const embedUrl = `https://www.youtube-nocookie.com/embed/${v.ytId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+      const safeYtId = isValidYtId(v.ytId) ? v.ytId : '';
+      const ytUrl = safeYtId ? `https://www.youtube.com/watch?v=${safeYtId}` : 'https://www.youtube.com';
+      const buildEmbedUrl = (startSec = 0) => {
+        if (!safeYtId) return '';
+        const params = new URLSearchParams({
+          autoplay: '1',
+          rel: '0',
+          playsinline: '1',
+          modestbranding: '1',
+          enablejsapi: '1'
+        });
+        if (startSec > 0) params.set('start', String(Math.floor(startSec)));
+        if (window.location && /^https?:/.test(window.location.origin)) {
+          params.set('origin', window.location.origin);
+        }
+        return `https://www.youtube-nocookie.com/embed/${safeYtId}?${params.toString()}`;
+      };
       const isOnline = navigator.onLine !== false;
       const linkedTopic = (v.topicIds && v.topicIds[0]) ? TOPIC_MAP[v.topicIds[0]] : null;
       const vNote = state.videoNotes[vidId] || '';
+      const getNotes = () => Array.isArray(state.videoTimestamps[vidId]) ? state.videoTimestamps[vidId] : [];
+
+      const renderNotesListHtml = () => {
+        const list = getNotes().slice().sort((a, b) => a.sec - b.sec);
+        if (!list.length) {
+          return `<p class="text-xs text-[var(--muted-foreground)] py-2">No timestamped notes yet. Capture key moments as you watch — tap any timestamp later to jump straight back.</p>`;
+        }
+        return list.map(n => `
+          <div class="ts-note-card space-y-1.5" data-note-id="${esc(n.id)}">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-seek-sec="${n.sec}" class="ts-chip ripple-host" title="Jump to ${formatTimestamp(n.sec)}">
+                ▶ ${formatTimestamp(n.sec)}
+              </button>
+              <div class="flex items-center gap-1">
+                <button type="button" data-open-ts-yt="${n.sec}" class="text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1.5 py-0.5 rounded">YT</button>
+                <button type="button" data-del-ts-note="${esc(n.id)}" class="text-[11px] font-medium text-[var(--error)] px-1.5 py-0.5 rounded" aria-label="Delete note">Delete</button>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed text-[var(--foreground)] whitespace-pre-wrap">${esc(n.text)}</p>
+          </div>
+        `).join('');
+      };
 
       const bodyHtml = `
         <div id="video-stage" class="video-stage">
-          ${isOnline ? `
+          ${isOnline && safeYtId ? `
             <div id="video-poster" class="video-poster" role="button" tabindex="0" aria-label="Play ${esc(v.title)} inside app">
-              <img src="${getThumbUrl(v.ytId)}" alt="${esc(v.title)}" onerror="this.style.display='none'" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10 flex flex-col justify-end p-3">
-                <span class="text-xs font-semibold text-white/90">Tap to stream inside OpsPath</span>
+              <img src="${getThumbUrl(safeYtId)}" alt="${esc(v.title)}" onerror="this.style.display='none'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10 flex flex-col justify-end p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-white/95">Tap to stream inside OpsPath</span>
+                  <span class="text-[11px] font-mono font-semibold text-white/85 bg-black/55 px-2 py-0.5 rounded">${esc(v.dur)}</span>
+                </div>
               </div>
               <div class="play-fab">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               </div>
             </div>
           ` : `
             <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center space-y-2">
               <img src="logo.png" alt="OpsPath" class="w-12 h-12 rounded-xl border border-[var(--border)] opacity-85" />
               <div class="text-sm font-bold text-white">You're Currently Offline</div>
-              <p class="text-xs text-slate-300">Reconnect to stream this lesson, or jot notes & review flashcards offline.</p>
+              <p class="text-xs text-slate-300">Reconnect to stream this lesson, or capture timestamped notes & review flashcards offline.</p>
             </div>
           `}
         </div>
 
         <div class="flex items-center gap-1.5 flex-wrap">
-          ${ph ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full surface-tonal-primary">Phase ${ph.num} · ${esc(ph.tag)}</span>` : ''}
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full surface-tonal-muted">${langLabel(v.lang)}</span>
+          ${ph ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-md surface-tonal-primary">Phase ${ph.num} · ${esc(ph.tag)}</span>` : ''}
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-md surface-tonal-muted">${langLabel(v.lang)}</span>
           <span class="text-xs font-medium text-[var(--muted-foreground)]">${esc(v.dur)} · ${esc(v.level)}</span>
         </div>
 
@@ -3553,40 +3737,75 @@
           <p class="text-sm leading-relaxed text-[var(--foreground)]">${esc(v.summary)}</p>
         </div>
 
+        <!-- Udemy-style Timestamped Notes (Always Visible) -->
+        <div class="space-y-2.5 pt-2 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Timestamp Notes</h3>
+              <span id="vs-notes-count" class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded surface-tonal-primary">${getNotes().length}</span>
+            </div>
+            <button type="button" id="vs-use-now-btn" class="ts-chip ripple-host">
+              + Capture <span id="vs-live-ts-label">${formatTimestamp(activeVideoCurrentSec)}</span>
+            </button>
+          </div>
+
+          <div class="ts-composer space-y-2">
+            <div class="flex items-center gap-2">
+              <label for="vs-ts-input" class="text-[11px] font-semibold text-[var(--muted-foreground)] shrink-0">At</label>
+              <input id="vs-ts-input" type="text" inputmode="text" value="${formatTimestamp(activeVideoCurrentSec)}" placeholder="04:20"
+                class="w-20 h-8 px-2 rounded-md bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold text-[var(--primary)] outline-none focus:border-[var(--primary)] tabular-nums" />
+              <span class="text-[11px] text-[var(--muted-foreground)] truncate">Type MM:SS or tap Capture while playing</span>
+            </div>
+            <textarea id="vs-ts-text" rows="2" placeholder="Write what stood out at this moment (command, concept, gotcha)..."
+              class="w-full rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] outline-none focus:border-[var(--primary)]"></textarea>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" id="vs-save-ts-note" class="ripple-host min-h-[34px] px-3.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-xs">
+                Save Note
+              </button>
+            </div>
+          </div>
+
+          <div id="vs-ts-list" class="space-y-2">
+            ${renderNotesListHtml()}
+          </div>
+        </div>
+
         <div class="flex items-center gap-2">
-          <button type="button" id="vs-open-yt" class="ripple-host flex-1 min-h-[42px] rounded-2xl surface-tonal-muted font-semibold text-xs flex items-center justify-center gap-1.5">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <button type="button" id="vs-open-yt" class="ripple-host flex-1 min-h-[40px] rounded-xl surface-tonal-muted font-semibold text-xs flex items-center justify-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Open in YouTube
           </button>
-          <button type="button" id="vs-copy-link" class="ripple-host min-h-[42px] px-4 rounded-2xl surface-tonal-muted font-semibold text-xs">Copy Link</button>
+          <button type="button" id="vs-copy-link" class="ripple-host min-h-[40px] px-4 rounded-xl surface-tonal-muted font-semibold text-xs">Copy Link</button>
         </div>
 
         ${linkedTopic ? `
-          <button type="button" id="vs-open-topic" class="ripple-host w-full p-3 rounded-2xl border border-[var(--border)] flex items-center justify-between gap-3 text-left">
+          <button type="button" id="vs-open-topic" class="ripple-host w-full p-3 rounded-xl border border-[var(--border)] flex items-center justify-between gap-3 text-left">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-[var(--primary)]">Practice Next · Lesson & Lab</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">Practice Next · Lab</div>
               <div class="text-sm font-semibold truncate">${esc(linkedTopic.title)}</div>
             </div>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         ` : ''}
 
-        <div class="space-y-1.5">
-          <label for="vs-note-input" class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Video Notes & Timestamps (Auto-Saved)</label>
-          <textarea id="vs-note-input" rows="3" placeholder="e.g. 14:20 — great diagram of Docker layer caching..."
-            class="w-full rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3 text-sm text-[var(--foreground)] placeholder-[var(--placeholder)] outline-none focus:border-[var(--primary)]">${esc(vNote)}</textarea>
-        </div>
+        ${vNote ? `
+          <div class="space-y-1.5">
+            <label for="vs-note-input" class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Quick Scratchpad (Legacy Note)</label>
+            <textarea id="vs-note-input" rows="2" placeholder="Additional video scratchpad..."
+              class="w-full rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] outline-none focus:border-[var(--primary)]">${esc(vNote)}</textarea>
+          </div>
+        ` : ''}
       `;
 
       const footerHtml = `
         <div class="flex items-center gap-2">
-          <button type="button" id="vs-prev-btn" ${prevV ? '' : 'disabled'} class="ripple-host w-11 h-11 rounded-2xl surface-tonal-muted flex items-center justify-center ${prevV ? '' : 'opacity-40 cursor-not-allowed'}" aria-label="Previous video">
+          <button type="button" id="vs-prev-btn" ${prevV ? '' : 'disabled'} class="ripple-host w-11 h-11 rounded-xl surface-tonal-muted flex items-center justify-center ${prevV ? '' : 'opacity-40 cursor-not-allowed'}" aria-label="Previous video">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <button type="button" id="vs-mark-watched" class="ripple-host flex-1 min-h-[44px] rounded-2xl font-semibold text-sm ${isW ? 'surface-tonal-success' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+          <button type="button" id="vs-mark-watched" class="ripple-host flex-1 min-h-[44px] rounded-xl font-semibold text-sm ${isW ? 'surface-tonal-success' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
             ${isW ? '✓ Watched (Tap to Undo)' : 'Mark Watched (+20 XP)'}
           </button>
-          <button type="button" id="vs-next-btn" ${nextV ? '' : 'disabled'} class="ripple-host w-11 h-11 rounded-2xl surface-tonal-muted flex items-center justify-center ${nextV ? '' : 'opacity-40 cursor-not-allowed'}" aria-label="Next video">
+          <button type="button" id="vs-next-btn" ${nextV ? '' : 'disabled'} class="ripple-host w-11 h-11 rounded-xl surface-tonal-muted flex items-center justify-center ${nextV ? '' : 'opacity-40 cursor-not-allowed'}" aria-label="Next video">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </div>
@@ -3600,23 +3819,121 @@
         onOpen: (body, footer) => {
           const poster = body.querySelector('#video-poster');
           const stage = body.querySelector('#video-stage');
-          const mountIframe = () => {
-            if (!stage) return;
+          const tsInput = body.querySelector('#vs-ts-input');
+          const tsText = body.querySelector('#vs-ts-text');
+          const tsList = body.querySelector('#vs-ts-list');
+          const countEl = body.querySelector('#vs-notes-count');
+
+          const mountIframe = (startSec = 0) => {
+            if (!stage || !safeYtId) return;
+            const url = buildEmbedUrl(startSec);
             stage.innerHTML = `<div class="absolute inset-0 skeleton-shimmer flex items-center justify-center text-xs text-[var(--muted-foreground)] font-medium">Loading player…</div>
-              <iframe src="${embedUrl}" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+              <iframe id="vs-yt-iframe" src="${url}" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+            const frame = stage.querySelector('#vs-yt-iframe');
+            if (frame) {
+              frame.addEventListener('load', () => {
+                activeVideoFrameWin = frame.contentWindow;
+                try {
+                  activeVideoFrameWin.postMessage(JSON.stringify({ event: 'listening' }), '*');
+                } catch {}
+              });
+            }
           };
+
+          const seekTo = (sec) => {
+            const target = Math.max(0, Math.floor(sec));
+            activeVideoCurrentSec = target;
+            if (tsInput) tsInput.value = formatTimestamp(target);
+            const liveLabel = body.querySelector('#vs-live-ts-label');
+            if (liveLabel) liveLabel.textContent = formatTimestamp(target);
+            if (activeVideoFrameWin) {
+              try {
+                activeVideoFrameWin.postMessage(JSON.stringify({
+                  event: 'command',
+                  func: 'seekTo',
+                  args: [target, true]
+                }), '*');
+                activeVideoFrameWin.postMessage(JSON.stringify({
+                  event: 'command',
+                  func: 'playVideo',
+                  args: []
+                }), '*');
+                showToast(`Jumped to ${formatTimestamp(target)}`);
+                return;
+              } catch {}
+            }
+            mountIframe(target);
+          };
+
+          const bindNotesActions = () => {
+            tsList.querySelectorAll('[data-seek-sec]').forEach(btn => {
+              btn.addEventListener('click', () => seekTo(Number(btn.dataset.seekSec)));
+            });
+            tsList.querySelectorAll('[data-open-ts-yt]').forEach(btn => {
+              btn.addEventListener('click', () => openExternalUrl(`${ytUrl}&t=${Number(btn.dataset.openTsYt)}s`));
+            });
+            tsList.querySelectorAll('[data-del-ts-note]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const nid = btn.dataset.delTsNote;
+                state.videoTimestamps[vidId] = getNotes().filter(n => n.id !== nid);
+                flushSave();
+                if (countEl) countEl.textContent = String(getNotes().length);
+                tsList.innerHTML = renderNotesListHtml();
+                bindNotesActions();
+                showToast('Note deleted');
+              });
+            });
+          };
+          bindNotesActions();
+
+          body.querySelector('#vs-use-now-btn').addEventListener('click', () => {
+            tsInput.value = formatTimestamp(activeVideoCurrentSec);
+            tsText.focus();
+          });
+
+          body.querySelector('#vs-save-ts-note').addEventListener('click', () => {
+            const txt = (tsText.value || '').trim();
+            if (!txt) {
+              showToast('Write a quick note first');
+              tsText.focus();
+              return;
+            }
+            const sec = parseTimestamp(tsInput.value);
+            const next = getNotes().slice();
+            next.push({
+              id: `tn_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+              sec,
+              text: txt.slice(0, 1200),
+              createdAt: todayKey()
+            });
+            next.sort((a, b) => a.sec - b.sec);
+            state.videoTimestamps[vidId] = next;
+            tsText.value = '';
+            flushSave();
+            if (countEl) countEl.textContent = String(next.length);
+            tsList.innerHTML = renderNotesListHtml();
+            bindNotesActions();
+            haptic();
+            showToast(`Saved note at ${formatTimestamp(sec)}`);
+          });
+
           if (poster) {
-            poster.addEventListener('click', mountIframe);
-            poster.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mountIframe(); } });
+            poster.addEventListener('click', () => mountIframe(initialStartSec));
+            poster.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mountIframe(initialStartSec); } });
+          } else if (initialStartSec > 0 && isOnline && safeYtId) {
+            mountIframe(initialStartSec);
           }
           body.querySelector('#vs-open-yt').addEventListener('click', () => openExternalUrl(ytUrl));
           body.querySelector('#vs-copy-link').addEventListener('click', () => copyText(ytUrl, 'Video link copied'));
           const ltBtn = body.querySelector('#vs-open-topic');
           if (ltBtn && linkedTopic) ltBtn.addEventListener('click', () => openTopicSheet(linkedTopic.id));
-          body.querySelector('#vs-note-input').addEventListener('input', (e) => {
-            state.videoNotes[vidId] = e.target.value;
-            saveState();
-          });
+          const legacyTa = body.querySelector('#vs-note-input');
+          if (legacyTa) {
+            legacyTa.addEventListener('input', (e) => {
+              state.videoNotes[vidId] = e.target.value;
+              saveState();
+            });
+          }
           footer.querySelector('#vs-mark-watched').addEventListener('click', () => {
             toggleVideoWatched(vidId);
             renderActiveTab();
@@ -3949,6 +4266,10 @@
       const lv = getLevelInfo(state.xp);
       const quizAcc = state.quizHistory.answered ? Math.round((state.quizHistory.correct / state.quizHistory.answered) * 100) : 0;
       const notesList = Object.entries(state.notes).filter(([, v]) => v && v.trim());
+      const videoTsEntries = Object.entries(state.videoTimestamps || {})
+        .flatMap(([vidId, arr]) => Array.isArray(arr) ? arr.map(n => ({ vidId, ...n })) : [])
+        .filter(n => VIDEO_MAP[n.vidId] && typeof n.text === 'string' && n.text.trim())
+        .sort((a, b) => (a.vidId === b.vidId ? a.sec - b.sec : 0));
       const starredCmds = COMMANDS.filter(c => state.bookmarks.includes(c.id));
 
       el.innerHTML = `
@@ -4019,21 +4340,42 @@
 
         <!-- Saved Bookmarks & Notes -->
         <div class="surface-elevated rounded-3xl p-4 space-y-3">
-          <h3 class="text-sm font-bold">Saved Notes & Starred Commands</h3>
-          ${notesList.length ? `
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">Saved Notes & Starred Commands</h3>
+            <span class="text-[11px] font-mono font-semibold text-[var(--muted-foreground)]">${notesList.length + videoTsEntries.length} notes</span>
+          </div>
+          ${videoTsEntries.length ? `
             <div class="space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Video Timestamp Notes (${videoTsEntries.length})</div>
+              ${videoTsEntries.map(n => {
+                const vid = VIDEO_MAP[n.vidId];
+                return `
+                  <button type="button" data-open-video-ts="${esc(n.vidId)}|${n.sec}" class="ripple-host w-full p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left flex items-start gap-2.5">
+                    <span class="ts-chip mt-0.5">▶ ${formatTimestamp(n.sec)}</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-semibold truncate">${esc(vid.title)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${esc(n.text)}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+          ${notesList.length ? `
+            <div class="space-y-1.5 ${videoTsEntries.length ? 'pt-2 border-t border-[var(--border)]' : ''}">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Lesson Notes (${notesList.length})</div>
               ${notesList.map(([tid, txt]) => {
                 const t = TOPIC_MAP[tid];
                 if (!t) return '';
                 return `
-                  <button type="button" data-open-topic="${tid}" class="ripple-host w-full p-2.5 rounded-2xl surface-tonal-muted text-left">
+                  <button type="button" data-open-topic="${tid}" class="ripple-host w-full p-2.5 rounded-xl surface-tonal-muted text-left">
                     <div class="text-xs font-bold">${esc(t.title)}</div>
                     <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${esc(txt)}</div>
                   </button>
                 `;
               }).join('')}
             </div>
-          ` : `<p class="text-xs text-[var(--muted-foreground)]">No lesson notes yet. Open any topic to jot takeaways.</p>`}
+          ` : (!videoTsEntries.length ? `<p class="text-xs text-[var(--muted-foreground)]">No notes yet. Open any lesson or video to capture timestamped takeaways.</p>` : '')}
           ${starredCmds.length ? `
             <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
               <div class="text-xs font-bold text-[var(--muted-foreground)]">Starred Commands (${starredCmds.length})</div>
@@ -4082,7 +4424,7 @@
         <div class="surface-elevated rounded-3xl p-4 flex items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-bold">App Theme</h3>
-            <p class="text-xs text-[var(--muted-foreground)]">Switch between Midnight Dark & Crisp Light</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Switch between Obsidian Studio & Crisp Paper</p>
           </div>
           <button type="button" id="toggle-theme-btn" class="ripple-host shrink-0 min-h-[40px] px-4 rounded-full surface-tonal-primary font-semibold text-xs">
             ${document.documentElement.classList.contains('light') ? 'Dark Mode' : 'Light Mode'}
@@ -4122,6 +4464,10 @@
         saveState();
       });
       el.querySelectorAll('[data-open-topic]').forEach(b => b.addEventListener('click', () => openTopicSheet(b.dataset.openTopic)));
+      el.querySelectorAll('[data-open-video-ts]').forEach(b => b.addEventListener('click', () => {
+        const [vidId, secStr] = String(b.dataset.openVideoTs).split('|');
+        openVideoSheet(vidId, Number(secStr) || 0);
+      }));
       el.querySelectorAll('[data-copy-cmd]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copyCmd)));
       el.querySelector('#open-android-blueprint').addEventListener('click', openAndroidBlueprintSheet);
 
@@ -4153,10 +4499,11 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const data = JSON.parse(String(reader.result));
-            if (typeof data !== 'object' || data === null || Array.isArray(data)) throw new Error('Invalid');
+            const raw = stripProtoKeys(JSON.parse(String(reader.result)));
+            if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new Error('Invalid');
+            const data = raw;
             const base = createInitialState();
-            const safeObj = (v, fallback) => (v && typeof v === 'object' && !Array.isArray(v)) ? v : fallback;
+            const safeObj = (v, fallback) => (v && typeof v === 'object' && !Array.isArray(v)) ? stripProtoKeys(v) : fallback;
             state = {
               ...base,
               ...data,
@@ -4170,6 +4517,9 @@
               completedTopics: safeObj(data.completedTopics, base.completedTopics),
               checkedConcepts: safeObj(data.checkedConcepts, base.checkedConcepts),
               notes: safeObj(data.notes, base.notes),
+              watchedVideos: safeObj(data.watchedVideos, base.watchedVideos),
+              videoNotes: safeObj(data.videoNotes, base.videoNotes),
+              videoTimestamps: sanitizeVideoTimestamps(data.videoTimestamps),
               habitLog: safeObj(data.habitLog, base.habitLog),
               activityLog: safeObj(data.activityLog, base.activityLog),
               flashStats: safeObj(data.flashStats, base.flashStats),

@@ -28,13 +28,13 @@ All progress, notes, todos, habits, quiz scores, and bookmarks are stored locall
 
 ## Screenshots
 
-| Onboarding | Home (Midnight Dark) | Home (Crisp Light) |
+| Onboarding | Home (Obsidian Studio Dark) | Home (Crisp Paper Light) |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/onboarding.png" alt="OpsPath Onboarding" width="240" /> | <img src="docs/screenshots/home-dark.png" alt="OpsPath Home Dark Theme" width="240" /> | <img src="docs/screenshots/home-light.png" alt="OpsPath Home Light Theme" width="240" /> |
 
-| In-App Video Player | Video Library |
+| In-App Video Player & Timestamp Notes | Video Library |
 | :---: | :---: |
-| <img src="docs/screenshots/video-player.png" alt="OpsPath In-App Video Player" width="240" /> | <img src="docs/screenshots/videos-library.png" alt="OpsPath Video Library" width="240" /> |
+| <img src="docs/screenshots/video-player.png" alt="OpsPath In-App Video Player with Timestamp Notes" width="240" /> | <img src="docs/screenshots/videos-library.png" alt="OpsPath Video Library" width="240" /> |
 
 ---
 
@@ -72,8 +72,9 @@ Every topic opens a bottom sheet containing:
 ### In-App Video Player and Curated Library
 - 26 curated, beginner-friendly YouTube courses across English and Hindi/Hinglish plus 4 creator playlist hubs
 - Embedded `16:9` `youtube-nocookie.com` player served from a synthetic HTTPS origin (`https://appassets.androidplatform.net/`) to avoid `file://` referrer restrictions on Android
+- **Udemy-style Timestamped Video Notes:** Live playback time capture (`+ Capture MM:SS`), editable timestamp composer, chronological note timeline, one-tap jump-to-timestamp (`seekTo` / YouTube `&t=`), and full visibility in both the player and Profile → Saved Notes
 - Fullscreen landscape rotation support via `WebChromeClient.onShowCustomView` / `onHideCustomView`
-- Watch progress tracking (`+20 XP`), timestamp notes while watching, next/previous video queue, and direct Open in YouTube fallback
+- Watch progress tracking (`+20 XP`), next/previous video queue, and direct Open in YouTube fallback
 - Live online/offline detection with graceful offline fallback messaging
 
 ### Todos and Daily Habits
@@ -92,7 +93,7 @@ Every topic opens a bottom sheet containing:
 ### Profile, Onboarding, and Portability
 - 3-step first-run onboarding wizard (starting level, default video language, daily study goal), re-runnable anytime from Profile
 - Phase mastery breakdown, quiz accuracy, focus minutes, saved notes, and starred commands viewer
-- Midnight Dark and Crisp Light themes with live Android status bar and navigation bar adaptation
+- Obsidian Studio (dark) and Crisp Paper (light) themes with live Android status bar and navigation bar adaptation
 - Native Android Share/Export JSON backup and file-picker Import JSON with schema sanitization
 - Complete local data reset behind an explicit confirmation modal
 
@@ -137,11 +138,13 @@ opspath/
 
 ---
 
-## Privacy
+## Security & Privacy
 
 - Zero user accounts, zero analytics, and zero third-party ad SDKs.
-- All user data stays strictly on the device in WebView `localStorage`.
-- Video thumbnails and streams connect directly to YouTube only when browsing or playing videos online.
+- All user data stays strictly on the device in WebView `localStorage` with `android:allowBackup="false"` and `fullBackupContent="false"`.
+- Strict Content Security Policy (CSP), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Permissions-Policy`, and `Referrer-Policy: strict-origin-when-cross-origin` enforced on local assets.
+- WebView hardened with `setAllowFileAccess(false)`, `setAllowContentAccess(false)`, `setWebContentsDebuggingEnabled(false)`, `MIXED_CONTENT_NEVER_ALLOW`, exact YouTube embed host allowlisting, and path-traversal blocking.
+- Native bridge (`AndroidBridge`) validates URL schemes, bounds payload sizes, and sanitizes backup filenames; JSON imports strip prototype-pollution keys (`__proto__`, `constructor`, `prototype`) and validate video timestamp entries.
 - Plaintext HTTP traffic is disabled via `network_security_config.xml` and `usesCleartextTraffic="false"`.
 
 ---

@@ -68,21 +68,28 @@ public class MainActivity extends Activity {
             density = Math.max(1f, getResources().getDisplayMetrics().density);
 
             rootContainer = new FrameLayout(this);
-            rootContainer.setBackgroundColor(Color.parseColor("#0B111C"));
+            rootContainer.setBackgroundColor(Color.parseColor("#0C0D0F"));
 
             webView = new WebView(this);
-            webView.setBackgroundColor(Color.parseColor("#0B111C"));
+            webView.setBackgroundColor(Color.parseColor("#0C0D0F"));
             webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
             webView.setVerticalScrollBarEnabled(false);
             webView.setHorizontalScrollBarEnabled(false);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                WebView.setWebContentsDebuggingEnabled(false);
+            }
 
             WebSettings s = webView.getSettings();
             s.setJavaScriptEnabled(true);
             s.setDomStorageEnabled(true);
-            try { s.setDatabaseEnabled(true); } catch (Throwable ignored) {}
+            try { s.setDatabaseEnabled(false); } catch (Throwable ignored) {}
             // Serve assets securely via https://appassets.androidplatform.net/ instead of file://
             s.setAllowFileAccess(false);
-            s.setAllowContentAccess(true);
+            s.setAllowContentAccess(false);
+            s.setAllowFileAccessFromFileURLs(false);
+            s.setAllowUniversalAccessFromFileURLs(false);
+            try { s.setSaveFormData(false); } catch (Throwable ignored) {}
+            s.setGeolocationEnabled(false);
             s.setCacheMode(WebSettings.LOAD_DEFAULT);
             s.setMediaPlaybackRequiresUserGesture(false);
             s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -108,8 +115,8 @@ public class MainActivity extends Activity {
                             if (path.startsWith("/")) {
                                 path = path.substring(1);
                             }
-                            // Block path traversal
-                            if (path.contains("..")) {
+                            // Block path traversal and backslash tricks
+                            if (path.contains("..") || path.contains("\\") || path.startsWith("/") || path.contains("\0")) {
                                 return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null, null);
                             }
                             InputStream is = getAssets().open(path);
@@ -117,6 +124,19 @@ public class MainActivity extends Activity {
                             Map<String, String> headers = new HashMap<>();
                             headers.put("Cache-Control", "public, max-age=3600");
                             headers.put("Referrer-Policy", "strict-origin-when-cross-origin");
+                            headers.put("X-Content-Type-Options", "nosniff");
+                            headers.put("X-Frame-Options", "DENY");
+                            headers.put("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
+                            if ("text/html".equals(mime)) {
+                                headers.put("Content-Security-Policy",
+                                        "default-src 'self'; "
+                                        + "script-src 'self' 'unsafe-inline' https://www.youtube.com; "
+                                        + "style-src 'self' 'unsafe-inline'; "
+                                        + "img-src 'self' data: https://i.ytimg.com https://img.youtube.com; "
+                                        + "frame-src https://www.youtube-nocookie.com https://www.youtube.com; "
+                                        + "connect-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; "
+                                        + "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';");
+                            }
                             return new WebResourceResponse(mime, isTextMime(mime) ? "UTF-8" : null, 200, "OK", headers, is);
                         }
                     } catch (IOException ignored) {
@@ -136,12 +156,11 @@ public class MainActivity extends Activity {
                         if ("https".equals(scheme) && ASSET_HOST.equals(host)) {
                             return false;
                         }
-                        if ("https".equals(scheme) && (host.contains("youtube-nocookie.com")
+                        if ("https".equals(scheme) && (host.equals("www.youtube-nocookie.com")
+                                || host.equals("youtube-nocookie.com")
                                 || host.equals("www.youtube.com")
-                                || host.equals("youtube.com")
-                                || host.endsWith(".googlevideo.com")
-                                || host.endsWith(".ytimg.com"))) {
-                            // Keep embedded iframe playback inside the WebView
+                                || host.equals("youtube.com"))) {
+                            // Keep only embedded iframe playback inside the WebView
                             String path = uri.getPath() == null ? "" : uri.getPath();
                             if (path.startsWith("/embed/")) {
                                 return false;
@@ -151,6 +170,8 @@ public class MainActivity extends Activity {
                             openExternalUrl(uri.toString());
                             return true;
                         }
+                        // Block all other schemes (javascript:, file:, content:, intent:, etc.)
+                        return true;
                     } catch (Throwable ignored) {
                     }
                     return false;
@@ -381,7 +402,7 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> {
             try {
                 Window window = getWindow();
-                int bg = Color.parseColor(isDark ? "#0B111C" : "#F4F7FB");
+                int bg = Color.parseColor(isDark ? "#0C0D0F" : "#F6F7F9");
                 window.setStatusBarColor(Color.TRANSPARENT);
                 window.setNavigationBarColor(Color.TRANSPARENT);
                 if (rootContainer != null) rootContainer.setBackgroundColor(bg);
@@ -509,7 +530,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 try {
                     ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                    if (cm != null && text != null) {
+                    if (cm != null && text != null && text.length() <= 65536) {
                         cm.setPrimaryClip(ClipData.newPlainText("OpsPath", text));
                     }
                 } catch (Throwable ignored) {}
@@ -520,8 +541,12 @@ public class MainActivity extends Activity {
         public void openExternal(String url) {
             runOnUiThread(() -> {
                 try {
-                    if (url != null && (url.startsWith("https://") || url.startsWith("http://"))) {
-                        openExternalUrl(url);
+                    if (url == null || url.length() > 2048) return;
+                    Uri parsed = Uri.parse(url.trim());
+                    String scheme = parsed.getScheme() == null ? "" : parsed.getScheme().toLowerCase();
+                    String host = parsed.getHost() == null ? "" : parsed.getHost();
+                    if (("https".equals(scheme) || "http".equals(scheme)) && !host.isEmpty()) {
+                        openExternalUrl(parsed.toString());
                     }
                 } catch (Throwable ignored) {}
             });
@@ -531,9 +556,13 @@ public class MainActivity extends Activity {
         public void shareBackup(String filename, String jsonContent) {
             runOnUiThread(() -> {
                 try {
+                    if (jsonContent == null || jsonContent.length() > 2_000_000) return;
+                    String safeName = (filename == null ? "opspath-backup.json" : filename)
+                            .replaceAll("[^a-zA-Z0-9._-]", "_");
+                    if (safeName.isEmpty()) safeName = "opspath-backup.json";
                     Intent share = new Intent(Intent.ACTION_SEND);
                     share.setType("application/json");
-                    share.putExtra(Intent.EXTRA_SUBJECT, filename);
+                    share.putExtra(Intent.EXTRA_SUBJECT, safeName);
                     share.putExtra(Intent.EXTRA_TEXT, jsonContent);
                     startActivity(Intent.createChooser(share, "Save / Share OpsPath Backup"));
                 } catch (Throwable ignored) {}
