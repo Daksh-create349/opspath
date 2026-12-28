@@ -1,0 +1,82 @@
+name: Build & Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v2.1.0)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 35 platform and build-tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build & Sign OpsPath APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          chmod +x build.sh
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_ALIAS" ] && [ -n "$KEYSTORE_PASS" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > /tmp/opspath-release.jks
+            KEYSTORE_PATH=/tmp/opspath-release.jks \
+            KEYSTORE_ALIAS="$KEYSTORE_ALIAS" \
+            KEYSTORE_PASS="$KEYSTORE_PASS" \
+            KEY_PASS="${KEY_PASS:-$KEYSTORE_PASS}" \
+            bash build.sh
+            rm -f /tmp/opspath-release.jks
+          else
+            echo "::warning::Signing secrets not configured; generating ephemeral signing key for this APK build."
+            keytool -genkeypair -v \
+              -keystore /tmp/opspath-temp.jks \
+              -alias opspath \
+              -keyalg RSA -keysize 2048 -validity 3650 \
+              -storepass opspath-ci-temp \
+              -keypass opspath-ci-temp \
+              -dname "CN=OpsPath, O=OpsPath, C=IN"
+            KEYSTORE_PATH=/tmp/opspath-temp.jks \
+            KEYSTORE_ALIAS=opspath \
+            KEYSTORE_PASS=opspath-ci-temp \
+            bash build.sh
+            rm -f /tmp/opspath-temp.jks
+          fi
+          ls -lh build/OpsPath.apk
+
+      - name: Verify APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/OpsPath.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: OpsPath ${{ inputs.tag || github.ref_name }}
+          make_latest: "true"
+          generate_release_notes: true
+          files: build/OpsPath.apk
