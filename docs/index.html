@@ -266,7 +266,7 @@
     .phone-frame {
       width: min(302px, 100%);
       padding: 8px;
-      border-radius: 38px;
+      border-radius: 30px;
       background: linear-gradient(145deg, #2A2E37 0%, #14161A 52%, #1E2128 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
@@ -277,17 +277,23 @@
     .phone-screen {
       position: relative;
       width: 100%;
-      aspect-ratio: 412 / 915;
-      border-radius: 30px;
+      aspect-ratio: 412 / 942;
+      border-radius: 22px;
       overflow: hidden;
       background: #0C0D0F;
+      transition: background 220ms var(--ease);
+    }
+
+    .phone-screen.is-light {
+      background: #F6F7F9;
     }
 
     .phone-screen img {
       position: absolute;
-      inset: 0;
+      top: 14px;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: calc(100% - 14px);
       object-fit: cover;
       object-position: top;
       opacity: 0;
@@ -924,6 +930,7 @@
     // Razor-sharp screenshot switcher
     const buttons = document.querySelectorAll('.sw-btn');
     const shots = document.querySelectorAll('#phone-screen img');
+    const phoneScreen = document.getElementById('phone-screen');
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.target;
@@ -935,6 +942,9 @@
         shots.forEach(img => {
           img.classList.toggle('active', img.dataset.shot === target);
         });
+        if (phoneScreen) {
+          phoneScreen.classList.toggle('is-light', target === 'light');
+        }
       });
     });
 
