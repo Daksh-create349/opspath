@@ -277,7 +277,7 @@
     .phone-screen {
       position: relative;
       width: 100%;
-      aspect-ratio: 412 / 942;
+      aspect-ratio: 412 / 915;
       border-radius: 22px;
       overflow: hidden;
       background: #0C0D0F;
@@ -290,10 +290,9 @@
 
     .phone-screen img {
       position: absolute;
-      top: 14px;
-      left: 0;
+      inset: 0;
       width: 100%;
-      height: calc(100% - 14px);
+      height: 100%;
       object-fit: cover;
       object-position: top;
       opacity: 0;
@@ -724,10 +723,10 @@
         <div class="phone-col">
           <div class="phone-frame" aria-label="OpsPath Android app preview">
             <div class="phone-screen" id="phone-screen">
-              <img src="screenshots/home-dark.png?v=2" alt="OpsPath Home screen in Obsidian Studio dark theme" class="active" data-shot="dark" />
-              <img src="screenshots/video-player.png?v=2" alt="OpsPath in-app video player with Udemy-style timestamp notes" data-shot="player" />
-              <img src="screenshots/videos-library.png?v=2" alt="OpsPath curated DevOps video library" data-shot="library" />
-              <img src="screenshots/home-light.png?v=2" alt="OpsPath Home screen in Crisp Paper light theme" data-shot="light" />
+              <img src="screenshots/home-dark.png?v=3" alt="OpsPath Home screen in Obsidian Studio dark theme" class="active" data-shot="dark" />
+              <img src="screenshots/video-player.png?v=3" alt="OpsPath in-app video player with Udemy-style timestamp notes" data-shot="player" />
+              <img src="screenshots/videos-library.png?v=3" alt="OpsPath curated DevOps video library" data-shot="library" />
+              <img src="screenshots/home-light.png?v=3" alt="OpsPath Home screen in Crisp Paper light theme" data-shot="light" />
             </div>
           </div>
           <div class="screen-switcher" role="tablist" aria-label="Preview screen selector">
