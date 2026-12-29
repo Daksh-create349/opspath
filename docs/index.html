@@ -309,6 +309,7 @@
     .iphone-3d-loading.hidden {
       opacity: 0;
     }
+    
 
     .iphone-3d-spinner {
       width: 24px;
@@ -962,10 +963,17 @@
     const buttons = document.querySelectorAll('.sw-btn');
 
     const SHOT_URLS = {
-      dark: 'screenshots/home-dark.png',
-      player: 'screenshots/video-player.png',
-      library: 'screenshots/videos-library.png',
-      light: 'screenshots/home-light.png'
+      dark: 'screenshots/home-dark.png?v=2',
+      player: 'screenshots/video-player.png?v=2',
+      library: 'screenshots/videos-library.png?v=2',
+      light: 'screenshots/home-light.png?v=2'
+    };
+
+    const SHOT_BG = {
+      dark: '#0C0D0F',
+      player: '#0C0D0F',
+      library: '#0C0D0F',
+      light: '#F6F7F9'
     };
 
     try {
@@ -974,58 +982,96 @@
       renderer.setSize(stage.clientWidth, stage.clientHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMappingExposure = 1.08;
       stage.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-      const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 100);
-      camera.position.set(0.35, 0.12, 4.65);
+      const camera = new THREE.PerspectiveCamera(32, stage.clientWidth / stage.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 5.15);
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-      keyLight.position.set(4, 6, 5);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
+      keyLight.position.set(3.5, 5.5, 6);
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0x10b981, 1.35);
-      rimLight.position.set(-4, 2, -3);
+      const rimLight = new THREE.DirectionalLight(0x10b981, 1.15);
+      rimLight.position.set(-4, 1.8, -3);
       scene.add(rimLight);
 
-      const fillLight = new THREE.AmbientLight(0xffffff, 0.55);
+      const fillLight = new THREE.AmbientLight(0xffffff, 0.6);
       scene.add(fillLight);
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
-      controls.dampingFactor = 0.06;
+      controls.dampingFactor = 0.08;
       controls.enableZoom = false;
       controls.enablePan = false;
-      controls.rotateSpeed = 0.65;
-      controls.autoRotate = true;
-      controls.autoRotateSpeed = 0.55;
+      controls.rotateSpeed = 0.6;
+      // Keep the 3D iPhone perfectly still (no auto-rotation or floating)
+      controls.autoRotate = false;
 
-      // Load textures cleanly for the OLED screen
-      const texLoader = new THREE.TextureLoader();
-      const loadedTex = {};
+      // Render screenshot onto crisp iPhone 15 Pro OLED canvas (respects Dynamic Island safe area + aspect ratio)
+      const builtTex = {};
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
       let screenMat = null;
 
+      function applyCanvasTexture(tex) {
+        if (!screenMat) return;
+        screenMat.emissiveMap = tex;
+        screenMat.map = tex;
+        screenMat.emissive = new THREE.Color(0xffffff);
+        screenMat.emissiveIntensity = 0.96;
+        screenMat.color = new THREE.Color(0x0c0d0f);
+        screenMat.needsUpdate = true;
+      }
+
       function applyScreen(key) {
-        const url = SHOT_URLS[key] || SHOT_URLS.dark;
-        const setTex = (tex) => {
+        if (builtTex[key]) {
+          applyCanvasTexture(builtTex[key]);
+          return;
+        }
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const cw = 780;
+          const ch = 1692;
+          const topInset = 112; // Clears Dynamic Island cleanly
+          const canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = SHOT_BG[key] || '#0C0D0F';
+          ctx.fillRect(0, 0, cw, ch);
+
+          // Fit image cleanly below Dynamic Island with exact aspect ratio preserved
+          const availW = cw;
+          const availH = ch - topInset;
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const boxRatio = availW / availH;
+          let dw = availW;
+          let dh = availH;
+          let dx = 0;
+          let dy = topInset;
+          if (imgRatio > boxRatio) {
+            dh = availW / imgRatio;
+            dy = topInset;
+          } else {
+            dw = availH * imgRatio;
+            dx = (availW - dw) / 2;
+          }
+          ctx.drawImage(img, dx, dy, dw, dh);
+
+          const tex = new THREE.CanvasTexture(canvas);
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.flipY = true;
+          tex.anisotropy = maxAniso;
           tex.needsUpdate = true;
-          if (screenMat) {
-            screenMat.emissiveMap = tex;
-            screenMat.map = tex;
-            screenMat.emissive = new THREE.Color(0xffffff);
-            screenMat.emissiveIntensity = 0.95;
-            screenMat.color = new THREE.Color(0x111111);
-            screenMat.needsUpdate = true;
-          }
+          builtTex[key] = tex;
+          applyCanvasTexture(tex);
         };
-        if (loadedTex[key]) setTex(loadedTex[key]);
-        else texLoader.load(url, (tex) => { loadedTex[key] = tex; setTex(tex); });
+        img.src = SHOT_URLS[key] || SHOT_URLS.dark;
       }
 
       buttons.forEach(btn => {
@@ -1045,7 +1091,7 @@
       const gltfLoader = new GLTFLoader();
       gltfLoader.setDRACOLoader(dracoLoader);
 
-      let pivot = new THREE.Group();
+      const pivot = new THREE.Group();
       scene.add(pivot);
 
       gltfLoader.load(
@@ -1053,7 +1099,7 @@
         (gltf) => {
           const model = gltf.scene;
 
-          // Center & normalize scale to fit hero viewport cleanly
+          // Center & normalize scale for balanced hero proportions
           const box = new THREE.Box3().setFromObject(model);
           const size = new THREE.Vector3();
           const center = new THREE.Vector3();
@@ -1061,7 +1107,7 @@
           box.getCenter(center);
           model.position.sub(center);
 
-          const scale = 2.75 / Math.max(size.x, size.y, size.z);
+          const scale = 2.65 / Math.max(size.x, size.y, size.z);
           model.scale.setScalar(scale);
 
           model.traverse((child) => {
@@ -1072,13 +1118,12 @@
             }
           });
 
-          // Show real OpsPath Home screen immediately on the 3D OLED panel
           applyScreen('dark');
 
-          // Slight initial hero tilt showing front + titanium side rail
+          // Composed, still studio hero angle (front screen + subtle titanium edge depth)
           pivot.add(model);
-          pivot.rotation.y = Math.PI - 0.34;
-          pivot.rotation.x = 0.08;
+          pivot.rotation.y = Math.PI - 0.24;
+          pivot.rotation.x = 0.04;
 
           if (loaderEl) loaderEl.classList.add('hidden');
         },
@@ -1087,16 +1132,6 @@
           if (loaderEl) loaderEl.innerHTML = '<span>Preview unavailable — <a href="screenshots/home-dark.png" style="color:var(--accent)">view screenshot</a></span>';
         }
       );
-
-      // Pause auto-rotate briefly while user drags
-      let resumeTimer = null;
-      controls.addEventListener('start', () => {
-        controls.autoRotate = false;
-        clearTimeout(resumeTimer);
-      });
-      controls.addEventListener('end', () => {
-        resumeTimer = setTimeout(() => { controls.autoRotate = true; }, 3500);
-      });
 
       const ro = new ResizeObserver(() => {
         const w = stage.clientWidth;
@@ -1109,16 +1144,8 @@
       });
       ro.observe(stage);
 
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) controls.autoRotate = false;
-
-      let t = 0;
       const animate = () => {
         requestAnimationFrame(animate);
-        if (!prefersReduced) {
-          t += 0.012;
-          pivot.position.y = Math.sin(t) * 0.04;
-        }
         controls.update();
         renderer.render(scene, camera);
       };
