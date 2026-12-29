@@ -11,6 +11,7 @@
   <meta property="og:image" content="logo.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="vendor/devices.min.css" />
   <style>
     :root {
       --bg: #0B0C0E;
@@ -255,38 +256,88 @@
       gap: 6px;
     }
 
-    /* Real Phone Preview Showcase */
+    /* Real 3D iPhone 14 Pro (picturepan2/devices.css) */
     .phone-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
+      --iphone-scale: 0.71;
     }
 
-    .phone-frame {
-      width: min(292px, 100%);
-      padding: 9px;
-      border-radius: 36px;
-      background: #17191E;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
-    }
-
-    .phone-screen {
+    .iphone-stage {
       position: relative;
-      width: 100%;
-      aspect-ratio: 412 / 915;
-      border-radius: 28px;
+      width: calc(428px * var(--iphone-scale));
+      height: calc(868px * var(--iphone-scale));
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .iphone-3d-tilt {
+      width: 428px;
+      height: 868px;
+      flex-shrink: 0;
+      transform-style: preserve-3d;
+      transform: scale(var(--iphone-scale)) rotateY(-12deg) rotateX(4deg);
+      transition: transform 260ms var(--ease);
+      will-change: transform;
+      filter: drop-shadow(-22px 34px 42px rgba(0, 0, 0, 0.62));
+    }
+
+    .iphone-3d-tilt .device-iphone-14-pro {
+      margin: 0;
+    }
+
+    .iphone-3d-tilt .device-screen {
+      position: relative;
       overflow: hidden;
       background: #0C0D0F;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 38px;
+      transition: background 260ms var(--ease);
     }
 
-    .phone-screen img {
+    .iphone-3d-tilt .device-screen.is-light {
+      background: #F6F7F9;
+    }
+
+    /* Subtle iOS status bar time & indicators flanking Dynamic Island */
+    .ios-status-bar {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 28px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #F4F5F7;
+      z-index: 6;
+      pointer-events: none;
+      transition: color 220ms ease;
+    }
+
+    .device-screen.is-light .ios-status-bar {
+      color: #0F1115;
+    }
+
+    .ios-status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .device-screen img {
+      position: absolute;
+      top: 44px;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: calc(100% - 44px);
       object-fit: cover;
       object-position: top;
       opacity: 0;
@@ -295,7 +346,7 @@
       pointer-events: none;
     }
 
-    .phone-screen img.active {
+    .device-screen img.active {
       opacity: 1;
       transform: scale(1);
     }
@@ -307,6 +358,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
+      max-width: 100%;
     }
 
     .sw-btn {
@@ -630,23 +682,34 @@
     /* Responsive */
     @media (max-width: 900px) {
       .wrap { padding: 0 20px; }
-      .hero { padding: 48px 0 60px; }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-      h1 { font-size: clamp(34px, 9vw, 46px); }
-      .hero-lead { font-size: 15.5px; }
+      .hero { padding: 40px 0 56px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .phone-col { --iphone-scale: 0.64; gap: 16px; }
+      .iphone-3d-tilt {
+        transform: scale(var(--iphone-scale)) rotateY(-6deg) rotateX(2deg);
+        filter: drop-shadow(-10px 24px 32px rgba(0, 0, 0, 0.55));
+      }
+      h1 { font-size: clamp(34px, 9.2vw, 46px); }
+      .hero-lead { font-size: 15.5px; margin-bottom: 26px; }
       .hero-cta-block { align-items: stretch; }
       .btn-download { width: 100%; }
+      .cta-meta { justify-content: center; }
       .facts-grid { grid-template-columns: repeat(2, 1fr); }
       .fact:nth-child(2n) { border-right: 0; }
       .fact { border-bottom: 1px solid var(--line); }
       .fact:last-child { grid-column: span 2; border-right: 0; border-bottom: 0; }
-      .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .split { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .shot-stage { flex-direction: column; align-items: center; }
+      .shot-frame { max-width: 300px; }
+      .shot-frame.offset { margin-top: 0; }
       .ledger-row { grid-template-columns: 48px 1fr; gap: 6px 14px; }
       .ledger-desc { grid-column: 2; }
       .spec-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      section.block { padding: 68px 0; }
-      .shot-frame.offset { margin-top: 20px; }
+      section.block { padding: 60px 0; }
+    }
+    @media (max-width: 400px) {
+      .phone-col { --iphone-scale: 0.58; }
     }
   </style>
 </head>
@@ -708,12 +771,31 @@
         </div>
 
         <div class="phone-col">
-          <div class="phone-frame" aria-label="OpsPath Android app preview">
-            <div class="phone-screen" id="phone-screen">
-              <img src="screenshots/home-dark.png" alt="OpsPath Home screen in Obsidian Studio dark theme" class="active" data-shot="dark" />
-              <img src="screenshots/video-player.png" alt="OpsPath in-app video player with Udemy-style timestamp notes" data-shot="player" />
-              <img src="screenshots/videos-library.png" alt="OpsPath curated DevOps video library" data-shot="library" />
-              <img src="screenshots/home-light.png" alt="OpsPath Home screen in Crisp Paper light theme" data-shot="light" />
+          <div class="iphone-stage" id="iphone-stage" aria-label="OpsPath app preview inside iPhone 14 Pro">
+            <div class="iphone-3d-tilt" id="iphone-3d">
+              <div class="device device-iphone-14-pro device-spaceblack">
+                <div class="device-frame">
+                  <div class="device-screen" id="phone-screen">
+                    <div class="ios-status-bar" aria-hidden="true">
+                      <span>9:41</span>
+                      <span class="ios-status-icons">
+                        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.3" y="5" width="3" height="6" rx="0.8"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13" y="0" width="3" height="11" rx="0.8"/></svg>
+                        <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.8a10 10 0 0 1 13 0"/><path d="M3.6 6.4a6.4 6.4 0 0 1 7.8 0"/><circle cx="7.5" cy="9.2" r="1" fill="currentColor" stroke="none"/></svg>
+                        <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="20" height="9.6" rx="2.6" stroke="currentColor" stroke-opacity="0.45"/><rect x="2.4" y="2.4" width="16.6" height="6.2" rx="1.4" fill="currentColor"/><path d="M22.2 3.8v3.4c.7-.2 1.2-.9 1.2-1.7s-.5-1.5-1.2-1.7z" fill="currentColor" fill-opacity="0.5"/></svg>
+                      </span>
+                    </div>
+                    <img src="screenshots/home-dark.png" alt="OpsPath Home screen in Obsidian Studio dark theme" class="active" data-shot="dark" />
+                    <img src="screenshots/video-player.png" alt="OpsPath in-app video player with Udemy-style timestamp notes" data-shot="player" />
+                    <img src="screenshots/videos-library.png" alt="OpsPath curated DevOps video library" data-shot="library" />
+                    <img src="screenshots/home-light.png" alt="OpsPath Home screen in Crisp Paper light theme" data-shot="light" />
+                  </div>
+                </div>
+                <div class="device-stripe"></div>
+                <div class="device-header"></div>
+                <div class="device-sensors"></div>
+                <div class="device-btns"></div>
+                <div class="device-power"></div>
+              </div>
             </div>
           </div>
           <div class="screen-switcher" role="tablist" aria-label="Preview screen selector">
@@ -913,9 +995,10 @@
   </footer>
 
   <script>
-    // Real phone screenshot switcher
+    // Real iPhone 14 Pro screenshot switcher
     const buttons = document.querySelectorAll('.sw-btn');
     const shots = document.querySelectorAll('#phone-screen img');
+    const phoneScreen = document.getElementById('phone-screen');
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.target;
@@ -927,8 +1010,29 @@
         shots.forEach(img => {
           img.classList.toggle('active', img.dataset.shot === target);
         });
+        if (phoneScreen) {
+          phoneScreen.classList.toggle('is-light', target === 'light');
+        }
       });
     });
+
+    // Subtle 3D tilt following cursor on desktop (respects reduced motion)
+    const stage = document.getElementById('iphone-stage');
+    const phone3d = document.getElementById('iphone-3d');
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (stage && phone3d && !prefersReduced && window.matchMedia('(hover: hover)').matches) {
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        const ry = (-12 + x * 16).toFixed(2);
+        const rx = (4 - y * 12).toFixed(2);
+        phone3d.style.transform = `scale(var(--iphone-scale)) rotateY(${ry}deg) rotateX(${rx}deg)`;
+      });
+      stage.addEventListener('pointerleave', () => {
+        phone3d.style.transform = '';
+      });
+    }
 
     // Subtle compositor-only scroll reveal
     if ('IntersectionObserver' in window) {
