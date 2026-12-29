@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>OpsPath — Offline-First DevOps Engineering Tutor</title>
+  <meta name="description" content="OpsPath is a 622 KB offline-first Android app for learning DevOps from Linux basics to Kubernetes and SRE — 63 lessons, curated videos with Udemy-style timestamp notes, CLI reference, flashcards, and quizzes. Zero accounts, zero trackers." />
+  <meta property="og:title" content="OpsPath — DevOps 0 to Hero on Android" />
+  <meta property="og:description" content="63 lessons, curated videos with timestamped notes, CLI cheat sheet, flashcards, and quizzes in a 622 KB offline-first Android APK." />
+  <meta property="og:image" content="logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #0B0C0E;
+      --surface: #121417;
+      --surface-2: #171A1F;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --ink: #F3F4F6;
+      --ink-2: #A3A9B4;
+      --ink-3: #6D7482;
+      --accent: #10B981;
+      --accent-hover: #0EA472;
+      --accent-ink: #042114;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-line: rgba(16, 185, 129, 0.30);
+      --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --max: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Ultra-subtle film/blueprint grid behind top of hero only */
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      height: 760px;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 35%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 12, 14, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .nav-links a {
+      transition: color 140ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-ver {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-line);
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Primary Button (THE single download APK button) */
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 50px;
+      padding: 0 26px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .btn-download svg {
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 84px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      letter-spacing: 0.03em;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(40px, 5.6vw, 66px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.042em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 34px;
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      max-width: 50ch;
+    }
+
+    .hero-cta-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cta-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .cta-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Real Phone Preview Showcase */
+    .phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .phone-frame {
+      width: min(292px, 100%);
+      padding: 9px;
+      border-radius: 36px;
+      background: #17191E;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 412 / 915;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0C0D0F;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 280ms var(--ease), transform 340ms var(--ease);
+      pointer-events: none;
+    }
+
+    .phone-screen img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .screen-switcher {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .sw-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      background: transparent;
+      border: 0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 140ms ease, background 140ms ease;
+    }
+
+    .sw-btn:hover {
+      color: var(--ink-2);
+    }
+
+    .sw-btn.active {
+      background: var(--surface-2);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--line-strong);
+    }
+
+    /* Fact Strip */
+    .facts {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .fact {
+      padding: 24px 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .fact:last-child {
+      border-right: 0;
+    }
+
+    .fact-num {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact-label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    /* Editorial Feature Split */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .split-list {
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .split-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      color: var(--ink-2);
+      align-items: start;
+    }
+
+    .split-list .idx {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      padding-top: 2px;
+    }
+
+    .split-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .shot-stage {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .shot-frame {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #0C0D0F;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .shot-frame.offset {
+      margin-top: 36px;
+    }
+
+    /* 10-Phase Syllabus Ledger */
+    .ledger {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1.3fr) minmax(0, 1.7fr);
+      gap: 20px;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      transition: background 140ms ease;
+    }
+
+    .ledger-row:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .ledger-num {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .ledger-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .ledger-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    /* Architecture / Security Ledger (flat, crisp, zero fluff) */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .spec-cell {
+      padding: 28px 28px 30px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .spec-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 10px;
+    }
+
+    .spec-cell h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .spec-cell p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .spec-cell code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.09);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Closing Statement */
+    .closing {
+      padding: 88px 0;
+      text-align: left;
+    }
+
+    .closing-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .closing h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      max-width: 18ch;
+      margin-bottom: 10px;
+    }
+
+    .closing p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15px;
+      max-width: 44ch;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .mono-note {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    /* Subtle reveal motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .wrap { padding: 0 20px; }
+      .hero { padding: 48px 0 60px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      h1 { font-size: clamp(34px, 9vw, 46px); }
+      .hero-lead { font-size: 15.5px; }
+      .hero-cta-block { align-items: stretch; }
+      .btn-download { width: 100%; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact:nth-child(2n) { border-right: 0; }
+      .fact { border-bottom: 1px solid var(--line); }
+      .fact:last-child { grid-column: span 2; border-right: 0; border-bottom: 0; }
+      .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .ledger-row { grid-template-columns: 48px 1fr; gap: 6px 14px; }
+      .ledger-desc { grid-column: 2; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section.block { padding: 68px 0; }
+      .shot-frame.offset { margin-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand" aria-label="OpsPath Home">
+        <img src="logo.png" alt="OpsPath logo" width="28" height="28" />
+        <span>OpsPath</span>
+      </a>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="#video-notes">Video Notes</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#security">Security</a>
+        <a href="https://github.com/Daksh-create349/opspath" target="_blank" rel="noopener noreferrer">Source</a>
+      </nav>
+      <span class="nav-ver">v2.1.0</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            OPEN-SOURCE ANDROID DEVOPS TUTOR
+          </div>
+          <h1>Learn DevOps without the bloat.</h1>
+          <p class="hero-lead">
+            OpsPath packs a 10-phase DevOps syllabus, curated videos with Udemy-style timestamp notes, a searchable CLI cheat sheet, flashcards, and quizzes into a single <strong>622 KB</strong> offline-first Android app. No accounts. No feeds. No trackers.
+          </p>
+          <div class="hero-cta-block">
+            <a
+              class="btn-download"
+              href="https://github.com/Daksh-create349/opspath/releases/download/v2.1.0/OpsPath.apk"
+              download="OpsPath.apk"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="M7 10l5 5 5-5" />
+                <path d="M5 20h14" />
+              </svg>
+              Download APK
+            </a>
+            <div class="cta-meta">
+              <span>v2.1.0</span>
+              <span>·</span>
+              <span>622 KB</span>
+              <span>·</span>
+              <span>Android 7.0 – 15</span>
+              <span>·</span>
+              <span>MIT License</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-col">
+          <div class="phone-frame" aria-label="OpsPath Android app preview">
+            <div class="phone-screen" id="phone-screen">
+              <img src="screenshots/home-dark.png" alt="OpsPath Home screen in Obsidian Studio dark theme" class="active" data-shot="dark" />
+              <img src="screenshots/video-player.png" alt="OpsPath in-app video player with Udemy-style timestamp notes" data-shot="player" />
+              <img src="screenshots/videos-library.png" alt="OpsPath curated DevOps video library" data-shot="library" />
+              <img src="screenshots/home-light.png" alt="OpsPath Home screen in Crisp Paper light theme" data-shot="light" />
+            </div>
+          </div>
+          <div class="screen-switcher" role="tablist" aria-label="Preview screen selector">
+            <button type="button" class="sw-btn active" data-target="dark" role="tab" aria-selected="true">Home</button>
+            <button type="button" class="sw-btn" data-target="player" role="tab" aria-selected="false">Notes</button>
+            <button type="button" class="sw-btn" data-target="library" role="tab" aria-selected="false">Videos</button>
+            <button type="button" class="sw-btn" data-target="light" role="tab" aria-selected="false">Light</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACT STRIP -->
+    <div class="facts">
+      <div class="wrap facts-grid">
+        <div class="fact">
+          <div class="fact-num">622 KB</div>
+          <div class="fact-label">Signed Android APK</div>
+        </div>
+        <div class="fact">
+          <div class="fact-num">63</div>
+          <div class="fact-label">Structured DevOps lessons</div>
+        </div>
+        <div class="fact">
+          <div class="fact-num">26</div>
+          <div class="fact-label">Curated EN &amp; HI courses</div>
+        </div>
+        <div class="fact">
+          <div class="fact-num">44</div>
+          <div class="fact-label">Searchable CLI commands</div>
+        </div>
+        <div class="fact">
+          <div class="fact-num">0</div>
+          <div class="fact-label">Accounts, ads, or trackers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO TIMESTAMP NOTES -->
+    <section id="video-notes" class="block">
+      <div class="wrap split">
+        <div class="reveal">
+          <div class="kicker">In-App Video Study</div>
+          <h2>Timestamped notes right underneath the video.</h2>
+          <p class="section-sub">
+            Watch curated beginner-friendly courses in English or Hindi/Hinglish without leaving the app. Capture notes pinned to the exact second — then jump back with one tap, just like Udemy.
+          </p>
+          <ul class="split-list">
+            <li>
+              <span class="idx">01</span>
+              <span><strong>Live playback capture.</strong> Tap <em>+ Capture</em> while watching to pin your note to the current timestamp automatically.</span>
+            </li>
+            <li>
+              <span class="idx">02</span>
+              <span><strong>One-tap seek.</strong> Every saved note becomes a clickable timestamp chip that jumps straight back inside the player — or opens YouTube at that second.</span>
+            </li>
+            <li>
+              <span class="idx">03</span>
+              <span><strong>Always visible.</strong> Review all video notes inside the player timeline and together in Profile → Saved Notes, included in your JSON backup.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="shot-stage reveal">
+          <div class="shot-frame">
+            <img src="screenshots/video-player.png" alt="OpsPath video player showing live YouTube thumbnail and Udemy-style timestamp notes" loading="lazy" />
+          </div>
+          <div class="shot-frame offset">
+            <img src="screenshots/videos-library.png" alt="OpsPath curated video library with phase and language filters" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-PHASE SYLLABUS -->
+    <section id="syllabus" class="block">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">10-Phase Curriculum</div>
+          <h2>From terminal basics to production reliability.</h2>
+          <p class="section-sub">
+            Every topic opens with rationale, checkable sub-concepts, a hands-on lab prompt, essential CLI commands, an interview question, official free docs, and auto-saving personal notes.
+          </p>
+        </div>
+
+        <div class="ledger reveal">
+          <div class="ledger-row">
+            <div class="ledger-num">P0</div>
+            <div class="ledger-title">OS, Linux &amp; Terminal Foundations</div>
+            <div class="ledger-desc">Filesystem hierarchy, permissions, processes, systemd, pipes, and shell muscle memory.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P1</div>
+            <div class="ledger-title">Networking &amp; Security Fundamentals</div>
+            <div class="ledger-desc">DNS, TCP/UDP, HTTP, TLS handshakes, SSH keys, firewalls, and debugging with curl/ss.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P2</div>
+            <div class="ledger-title">Git, Bash &amp; Python Automation</div>
+            <div class="ledger-desc">Branching workflows, clean scripts, exit codes, APIs, and repeatable ops automation.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P3</div>
+            <div class="ledger-title">Containers &amp; Docker Mastery</div>
+            <div class="ledger-desc">Multi-stage builds, layer caching, volumes, bridge networks, and Compose stacks.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P4</div>
+            <div class="ledger-title">CI/CD &amp; Delivery Pipelines</div>
+            <div class="ledger-desc">Automated builds, tests, artifacts, secrets handling, and zero-downtime rollouts.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P5</div>
+            <div class="ledger-title">Cloud Foundations (AWS / Multi-Cloud)</div>
+            <div class="ledger-desc">IAM least privilege, VPCs, subnets, compute, object storage, and cost awareness.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P6</div>
+            <div class="ledger-title">Infrastructure as Code (Terraform &amp; Ansible)</div>
+            <div class="ledger-desc">Remote state, modules, drift detection, idempotent playbooks, and server hardening.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P7</div>
+            <div class="ledger-title">Kubernetes &amp; Cloud-Native</div>
+            <div class="ledger-desc">Pods, Deployments, Services, Ingress, Helm, probes, HPA, and real cluster debugging.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P8</div>
+            <div class="ledger-title">Observability, Monitoring &amp; SRE</div>
+            <div class="ledger-desc">Prometheus metrics, Grafana dashboards, structured logs, alerts, SLIs, and SLOs.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">P9</div>
+            <div class="ledger-title">DevSecOps, Reliability &amp; Capstone</div>
+            <div class="ledger-desc">Container scanning, SBOMs, supply-chain hygiene, incident response, and portfolio builds.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY & PRIVACY -->
+    <section id="security" class="block">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Local-First Engineering</div>
+          <h2>Built like a tool you'd actually trust.</h2>
+          <p class="section-sub">
+            No backend server means no account breaches, no telemetry pipelines, and no subscriptions. Every piece of your progress stays on your phone.
+          </p>
+        </div>
+
+        <div class="spec-grid reveal">
+          <div class="spec-cell">
+            <div class="spec-tag">WebView Origin</div>
+            <h3>Synthetic HTTPS Asset Host</h3>
+            <p>Local assets load from <code>https://appassets.androidplatform.net/</code> with strict MIME checks, path-traversal blocking, and <code>setAllowFileAccess(false)</code>.</p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-tag">Headers &amp; CSP</div>
+            <h3>Strict Security Policy</h3>
+            <p>Enforces Content Security Policy, <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Permissions-Policy</code>, and HTTPS-only network config.</p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-tag">Data Ownership</div>
+            <h3>Zero Cloud Backup Leaks</h3>
+            <p><code>allowBackup="false"</code> keeps local notes and progress off unencrypted cloud dumps. Export or import clean, sanitized JSON backups anytime.</p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-tag">Zero Bloat</div>
+            <h3>622 KB Signed APK</h3>
+            <p>Compiled directly with <code>aapt2</code>, <code>javac</code>, <code>d8</code>, and <code>apksigner</code> via GitHub Actions. Fast cold start, zero analytics SDKs, MIT licensed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing">
+      <div class="wrap closing-grid reveal">
+        <div>
+          <h2>Start from Phase 0 today.</h2>
+          <p>Install the APK directly on Android, complete the 3-step setup, and track every lesson, video note, flashcard, and lab locally.</p>
+        </div>
+        <span class="mono-note" style="color: var(--ink-3);">Open source · MIT · No sign-up required</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="mono-note">OpsPath v2.1.0 · MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/Daksh-create349/opspath" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Daksh-create349/opspath/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/Daksh-create349/opspath/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Real phone screenshot switcher
+    const buttons = document.querySelectorAll('.sw-btn');
+    const shots = document.querySelectorAll('#phone-screen img');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        buttons.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        shots.forEach(img => {
+          img.classList.toggle('active', img.dataset.shot === target);
+        });
+      });
+    });
+
+    // Subtle compositor-only scroll reveal
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
