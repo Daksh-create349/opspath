@@ -11,7 +11,14 @@
   <meta property="og:image" content="logo.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="stylesheet" href="vendor/devices.min.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     :root {
       --bg: #0B0C0E;
@@ -256,99 +263,71 @@
       gap: 6px;
     }
 
-    /* Real 3D iPhone 14 Pro (picturepan2/devices.css) */
+    /* Real WebGL 3D iPhone 15 Pro (Three.js + GLB) */
     .phone-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
-      --iphone-scale: 0.71;
+      gap: 14px;
     }
 
-    .iphone-stage {
+    .iphone-3d-stage {
       position: relative;
-      width: calc(428px * var(--iphone-scale));
-      height: calc(868px * var(--iphone-scale));
-      perspective: 1400px;
+      width: 100%;
+      max-width: 460px;
+      height: 580px;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .iphone-3d-stage:active {
+      cursor: grabbing;
+    }
+
+    .iphone-3d-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+
+    .iphone-3d-loading {
+      position: absolute;
+      inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
-
-    .iphone-3d-tilt {
-      width: 428px;
-      height: 868px;
-      flex-shrink: 0;
-      transform-style: preserve-3d;
-      transform: scale(var(--iphone-scale)) rotateY(-12deg) rotateX(4deg);
-      transition: transform 260ms var(--ease);
-      will-change: transform;
-      filter: drop-shadow(-22px 34px 42px rgba(0, 0, 0, 0.62));
-    }
-
-    .iphone-3d-tilt .device-iphone-14-pro {
-      margin: 0;
-    }
-
-    .iphone-3d-tilt .device-screen {
-      position: relative;
-      overflow: hidden;
-      background: #0C0D0F;
-      padding-top: 38px;
-      transition: background 260ms var(--ease);
-    }
-
-    .iphone-3d-tilt .device-screen.is-light {
-      background: #F6F7F9;
-    }
-
-    /* Subtle iOS status bar time & indicators flanking Dynamic Island */
-    .ios-status-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 28px 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      color: #F4F5F7;
-      z-index: 6;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-3);
       pointer-events: none;
-      transition: color 220ms ease;
+      transition: opacity 280ms var(--ease);
     }
 
-    .device-screen.is-light .ios-status-bar {
-      color: #0F1115;
-    }
-
-    .ios-status-icons {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .device-screen img {
-      position: absolute;
-      top: 44px;
-      left: 0;
-      width: 100%;
-      height: calc(100% - 44px);
-      object-fit: cover;
-      object-position: top;
+    .iphone-3d-loading.hidden {
       opacity: 0;
-      transform: scale(1.015);
-      transition: opacity 280ms var(--ease), transform 340ms var(--ease);
-      pointer-events: none;
     }
 
-    .device-screen img.active {
-      opacity: 1;
-      transform: scale(1);
+    .iphone-3d-spinner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--line-strong);
+      border-top-color: var(--accent);
+      animation: spin3d 750ms linear infinite;
+    }
+
+    @keyframes spin3d {
+      to { transform: rotate(360deg); }
+    }
+
+    .iphone-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
     }
 
     .screen-switcher {
@@ -684,11 +663,8 @@
       .wrap { padding: 0 20px; }
       .hero { padding: 40px 0 56px; }
       .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-      .phone-col { --iphone-scale: 0.64; gap: 16px; }
-      .iphone-3d-tilt {
-        transform: scale(var(--iphone-scale)) rotateY(-6deg) rotateX(2deg);
-        filter: drop-shadow(-10px 24px 32px rgba(0, 0, 0, 0.55));
-      }
+      .phone-col { gap: 12px; }
+      .iphone-3d-stage { height: 470px; max-width: 340px; }
       h1 { font-size: clamp(34px, 9.2vw, 46px); }
       .hero-lead { font-size: 15.5px; margin-bottom: 26px; }
       .hero-cta-block { align-items: stretch; }
@@ -709,7 +685,7 @@
       section.block { padding: 60px 0; }
     }
     @media (max-width: 400px) {
-      .phone-col { --iphone-scale: 0.58; }
+      .iphone-3d-stage { height: 430px; }
     }
   </style>
 </head>
@@ -771,31 +747,10 @@
         </div>
 
         <div class="phone-col">
-          <div class="iphone-stage" id="iphone-stage" aria-label="OpsPath app preview inside iPhone 14 Pro">
-            <div class="iphone-3d-tilt" id="iphone-3d">
-              <div class="device device-iphone-14-pro device-spaceblack">
-                <div class="device-frame">
-                  <div class="device-screen" id="phone-screen">
-                    <div class="ios-status-bar" aria-hidden="true">
-                      <span>9:41</span>
-                      <span class="ios-status-icons">
-                        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.3" y="5" width="3" height="6" rx="0.8"/><rect x="8.6" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13" y="0" width="3" height="11" rx="0.8"/></svg>
-                        <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.8a10 10 0 0 1 13 0"/><path d="M3.6 6.4a6.4 6.4 0 0 1 7.8 0"/><circle cx="7.5" cy="9.2" r="1" fill="currentColor" stroke="none"/></svg>
-                        <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="20" height="9.6" rx="2.6" stroke="currentColor" stroke-opacity="0.45"/><rect x="2.4" y="2.4" width="16.6" height="6.2" rx="1.4" fill="currentColor"/><path d="M22.2 3.8v3.4c.7-.2 1.2-.9 1.2-1.7s-.5-1.5-1.2-1.7z" fill="currentColor" fill-opacity="0.5"/></svg>
-                      </span>
-                    </div>
-                    <img src="screenshots/home-dark.png" alt="OpsPath Home screen in Obsidian Studio dark theme" class="active" data-shot="dark" />
-                    <img src="screenshots/video-player.png" alt="OpsPath in-app video player with Udemy-style timestamp notes" data-shot="player" />
-                    <img src="screenshots/videos-library.png" alt="OpsPath curated DevOps video library" data-shot="library" />
-                    <img src="screenshots/home-light.png" alt="OpsPath Home screen in Crisp Paper light theme" data-shot="light" />
-                  </div>
-                </div>
-                <div class="device-stripe"></div>
-                <div class="device-header"></div>
-                <div class="device-sensors"></div>
-                <div class="device-btns"></div>
-                <div class="device-power"></div>
-              </div>
+          <div class="iphone-3d-stage" id="iphone-3d-stage" aria-label="Interactive 3D iPhone 15 Pro showing OpsPath">
+            <div class="iphone-3d-loading" id="iphone-3d-loading">
+              <div class="iphone-3d-spinner" aria-hidden="true"></div>
+              <span>Loading 3D iPhone…</span>
             </div>
           </div>
           <div class="screen-switcher" role="tablist" aria-label="Preview screen selector">
@@ -804,6 +759,7 @@
             <button type="button" class="sw-btn" data-target="library" role="tab" aria-selected="false">Videos</button>
             <button type="button" class="sw-btn" data-target="light" role="tab" aria-selected="false">Light</button>
           </div>
+          <span class="iphone-hint">Drag to rotate 360°</span>
         </div>
       </div>
     </section>
@@ -994,46 +950,184 @@
     </div>
   </footer>
 
-  <script>
-    // Real iPhone 14 Pro screenshot switcher
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const stage = document.getElementById('iphone-3d-stage');
+    const loaderEl = document.getElementById('iphone-3d-loading');
     const buttons = document.querySelectorAll('.sw-btn');
-    const shots = document.querySelectorAll('#phone-screen img');
-    const phoneScreen = document.getElementById('phone-screen');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.target;
-        buttons.forEach(b => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
+
+    const SHOT_URLS = {
+      dark: 'screenshots/home-dark.png',
+      player: 'screenshots/video-player.png',
+      library: 'screenshots/videos-library.png',
+      light: 'screenshots/home-light.png'
+    };
+
+    try {
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      stage.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+      const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 100);
+      camera.position.set(0.35, 0.12, 4.65);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x10b981, 1.35);
+      rimLight.position.set(-4, 2, -3);
+      scene.add(rimLight);
+
+      const fillLight = new THREE.AmbientLight(0xffffff, 0.55);
+      scene.add(fillLight);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enableZoom = false;
+      controls.enablePan = false;
+      controls.rotateSpeed = 0.65;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.55;
+
+      // Load textures cleanly for the OLED screen
+      const texLoader = new THREE.TextureLoader();
+      const loadedTex = {};
+      let screenMat = null;
+
+      function applyScreen(key) {
+        const url = SHOT_URLS[key] || SHOT_URLS.dark;
+        const setTex = (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.flipY = true;
+          tex.needsUpdate = true;
+          if (screenMat) {
+            screenMat.emissiveMap = tex;
+            screenMat.map = tex;
+            screenMat.emissive = new THREE.Color(0xffffff);
+            screenMat.emissiveIntensity = 0.95;
+            screenMat.color = new THREE.Color(0x111111);
+            screenMat.needsUpdate = true;
+          }
+        };
+        if (loadedTex[key]) setTex(loadedTex[key]);
+        else texLoader.load(url, (tex) => { loadedTex[key] = tex; setTex(tex); });
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.target;
+          buttons.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          applyScreen(target);
         });
-        shots.forEach(img => {
-          img.classList.toggle('active', img.dataset.shot === target);
-        });
-        if (phoneScreen) {
-          phoneScreen.classList.toggle('is-light', target === 'light');
+      });
+
+      const dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.setDRACOLoader(dracoLoader);
+
+      let pivot = new THREE.Group();
+      scene.add(pivot);
+
+      gltfLoader.load(
+        'models/iphone15pro.glb',
+        (gltf) => {
+          const model = gltf.scene;
+
+          // Center & normalize scale to fit hero viewport cleanly
+          const box = new THREE.Box3().setFromObject(model);
+          const size = new THREE.Vector3();
+          const center = new THREE.Vector3();
+          box.getSize(size);
+          box.getCenter(center);
+          model.position.sub(center);
+
+          const scale = 2.75 / Math.max(size.x, size.y, size.z);
+          model.scale.setScalar(scale);
+
+          model.traverse((child) => {
+            if (!child.isMesh) return;
+            if (child.name === 'xXDHkMplTIDAXLN' || (child.material && child.material.name === 'pIJKfZsazmcpEiU')) {
+              screenMat = child.material.clone();
+              child.material = screenMat;
+            }
+          });
+
+          // Show real OpsPath Home screen immediately on the 3D OLED panel
+          applyScreen('dark');
+
+          // Slight initial hero tilt showing front + titanium side rail
+          pivot.add(model);
+          pivot.rotation.y = Math.PI - 0.34;
+          pivot.rotation.x = 0.08;
+
+          if (loaderEl) loaderEl.classList.add('hidden');
+        },
+        undefined,
+        () => {
+          if (loaderEl) loaderEl.innerHTML = '<span>Preview unavailable — <a href="screenshots/home-dark.png" style="color:var(--accent)">view screenshot</a></span>';
+        }
+      );
+
+      // Pause auto-rotate briefly while user drags
+      let resumeTimer = null;
+      controls.addEventListener('start', () => {
+        controls.autoRotate = false;
+        clearTimeout(resumeTimer);
+      });
+      controls.addEventListener('end', () => {
+        resumeTimer = setTimeout(() => { controls.autoRotate = true; }, 3500);
+      });
+
+      const ro = new ResizeObserver(() => {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
         }
       });
-    });
+      ro.observe(stage);
 
-    // Subtle 3D tilt following cursor on desktop (respects reduced motion)
-    const stage = document.getElementById('iphone-stage');
-    const phone3d = document.getElementById('iphone-3d');
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (stage && phone3d && !prefersReduced && window.matchMedia('(hover: hover)').matches) {
-      stage.addEventListener('pointermove', (e) => {
-        const r = stage.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        const ry = (-12 + x * 16).toFixed(2);
-        const rx = (4 - y * 12).toFixed(2);
-        phone3d.style.transform = `scale(var(--iphone-scale)) rotateY(${ry}deg) rotateX(${rx}deg)`;
-      });
-      stage.addEventListener('pointerleave', () => {
-        phone3d.style.transform = '';
-      });
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) controls.autoRotate = false;
+
+      let t = 0;
+      const animate = () => {
+        requestAnimationFrame(animate);
+        if (!prefersReduced) {
+          t += 0.012;
+          pivot.position.y = Math.sin(t) * 0.04;
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      };
+      animate();
+    } catch {
+      if (loaderEl) loaderEl.innerHTML = '<span>WebGL not available</span>';
     }
-
+  </script>
+  <script>
     // Subtle compositor-only scroll reveal
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
