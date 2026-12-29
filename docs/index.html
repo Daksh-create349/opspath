@@ -11,14 +11,6 @@
   <meta property="og:image" content="logo.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="logo.png" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
   <style>
     :root {
       --bg: #0B0C0E;
@@ -263,68 +255,48 @@
       gap: 6px;
     }
 
-    /* Real WebGL 3D iPhone 15 Pro (Three.js + GLB) */
+    /* Crisp, razor-sharp straight-on phone preview (zero blur, zero tilt) */
     .phone-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
     }
 
-    .iphone-3d-stage {
+    .phone-frame {
+      width: min(302px, 100%);
+      padding: 8px;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #2A2E37 0%, #14161A 52%, #1E2128 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .phone-screen {
       position: relative;
       width: 100%;
-      max-width: 460px;
-      height: 580px;
-      cursor: default;
-      pointer-events: none;
+      aspect-ratio: 412 / 915;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #0C0D0F;
     }
 
-    .iphone-3d-stage canvas {
-      display: block;
-      width: 100% !important;
-      height: 100% !important;
-      outline: none;
-    }
-
-    .iphone-3d-loading {
+    .phone-screen img {
       position: absolute;
       inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-3);
-      pointer-events: none;
-      transition: opacity 280ms var(--ease);
-    }
-
-    .iphone-3d-loading.hidden {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
       opacity: 0;
-    }
-    
-
-    .iphone-3d-spinner {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid var(--line-strong);
-      border-top-color: var(--accent);
-      animation: spin3d 750ms linear infinite;
+      transition: opacity 220ms var(--ease);
+      pointer-events: none;
     }
 
-    @keyframes spin3d {
-      to { transform: rotate(360deg); }
-    }
-
-    .iphone-hint {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-3);
-      letter-spacing: 0.04em;
+    .phone-screen img.active {
+      opacity: 1;
     }
 
     .screen-switcher {
@@ -660,8 +632,8 @@
       .wrap { padding: 0 20px; }
       .hero { padding: 40px 0 56px; }
       .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-      .phone-col { gap: 12px; }
-      .iphone-3d-stage { height: 470px; max-width: 340px; }
+      .phone-col { gap: 16px; }
+      .phone-frame { width: min(290px, 100%); }
       h1 { font-size: clamp(34px, 9.2vw, 46px); }
       .hero-lead { font-size: 15.5px; margin-bottom: 26px; }
       .hero-cta-block { align-items: stretch; }
@@ -682,7 +654,7 @@
       section.block { padding: 60px 0; }
     }
     @media (max-width: 400px) {
-      .iphone-3d-stage { height: 430px; }
+      .phone-frame { width: min(268px, 100%); }
     }
   </style>
 </head>
@@ -744,10 +716,12 @@
         </div>
 
         <div class="phone-col">
-          <div class="iphone-3d-stage" id="iphone-3d-stage" aria-label="Interactive 3D iPhone 15 Pro showing OpsPath">
-            <div class="iphone-3d-loading" id="iphone-3d-loading">
-              <div class="iphone-3d-spinner" aria-hidden="true"></div>
-              <span>Loading 3D iPhone…</span>
+          <div class="phone-frame" aria-label="OpsPath Android app preview">
+            <div class="phone-screen" id="phone-screen">
+              <img src="screenshots/home-dark.png?v=2" alt="OpsPath Home screen in Obsidian Studio dark theme" class="active" data-shot="dark" />
+              <img src="screenshots/video-player.png?v=2" alt="OpsPath in-app video player with Udemy-style timestamp notes" data-shot="player" />
+              <img src="screenshots/videos-library.png?v=2" alt="OpsPath curated DevOps video library" data-shot="library" />
+              <img src="screenshots/home-light.png?v=2" alt="OpsPath Home screen in Crisp Paper light theme" data-shot="light" />
             </div>
           </div>
           <div class="screen-switcher" role="tablist" aria-label="Preview screen selector">
@@ -946,209 +920,24 @@
     </div>
   </footer>
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-    const stage = document.getElementById('iphone-3d-stage');
-    const loaderEl = document.getElementById('iphone-3d-loading');
+  <script>
+    // Razor-sharp screenshot switcher
     const buttons = document.querySelectorAll('.sw-btn');
-
-    const SHOT_URLS = {
-      dark: 'screenshots/home-dark.png?v=2',
-      player: 'screenshots/video-player.png?v=2',
-      library: 'screenshots/videos-library.png?v=2',
-      light: 'screenshots/home-light.png?v=2'
-    };
-
-    const SHOT_BG = {
-      dark: '#0C0D0F',
-      player: '#0C0D0F',
-      library: '#0C0D0F',
-      light: '#F6F7F9'
-    };
-
-    try {
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(stage.clientWidth, stage.clientHeight);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
-      stage.appendChild(renderer.domElement);
-
-      const scene = new THREE.Scene();
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-      const camera = new THREE.PerspectiveCamera(32, stage.clientWidth / stage.clientHeight, 0.1, 100);
-      camera.position.set(0, 0, 5.15);
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
-      keyLight.position.set(3.5, 5.5, 6);
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0x10b981, 1.15);
-      rimLight.position.set(-4, 1.8, -3);
-      scene.add(rimLight);
-
-      const fillLight = new THREE.AmbientLight(0xffffff, 0.6);
-      scene.add(fillLight);
-
-      const controls = new OrbitControls(camera, renderer.domElement);
-      controls.enabled = false;
-      controls.enableRotate = false;
-      controls.enableZoom = false;
-      controls.enablePan = false;
-      controls.autoRotate = false;
-
-      // Render screenshot onto crisp iPhone 15 Pro OLED canvas (respects Dynamic Island safe area + aspect ratio)
-      const builtTex = {};
-      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
-      let screenMat = null;
-
-      function applyCanvasTexture(tex) {
-        if (!screenMat) return;
-        screenMat.emissiveMap = tex;
-        screenMat.map = tex;
-        screenMat.emissive = new THREE.Color(0xffffff);
-        screenMat.emissiveIntensity = 0.96;
-        screenMat.color = new THREE.Color(0x0c0d0f);
-        screenMat.needsUpdate = true;
-      }
-
-      function applyScreen(key) {
-        if (builtTex[key]) {
-          applyCanvasTexture(builtTex[key]);
-          return;
-        }
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          const cw = 780;
-          const ch = 1692;
-          const topInset = 112; // Clears Dynamic Island cleanly
-          const canvas = document.createElement('canvas');
-          canvas.width = cw;
-          canvas.height = ch;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = SHOT_BG[key] || '#0C0D0F';
-          ctx.fillRect(0, 0, cw, ch);
-
-          // Fit image cleanly below Dynamic Island with exact aspect ratio preserved
-          const availW = cw;
-          const availH = ch - topInset;
-          const imgRatio = img.naturalWidth / img.naturalHeight;
-          const boxRatio = availW / availH;
-          let dw = availW;
-          let dh = availH;
-          let dx = 0;
-          let dy = topInset;
-          if (imgRatio > boxRatio) {
-            dh = availW / imgRatio;
-            dy = topInset;
-          } else {
-            dw = availH * imgRatio;
-            dx = (availW - dw) / 2;
-          }
-          ctx.drawImage(img, dx, dy, dw, dh);
-
-          const tex = new THREE.CanvasTexture(canvas);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.flipY = true;
-          tex.anisotropy = maxAniso;
-          tex.needsUpdate = true;
-          builtTex[key] = tex;
-          applyCanvasTexture(tex);
-        };
-        img.src = SHOT_URLS[key] || SHOT_URLS.dark;
-      }
-
-      buttons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.target;
-          buttons.forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-          applyScreen(target);
+    const shots = document.querySelectorAll('#phone-screen img');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        buttons.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        shots.forEach(img => {
+          img.classList.toggle('active', img.dataset.shot === target);
         });
       });
+    });
 
-      const dracoLoader = new DRACOLoader();
-      dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
-      const gltfLoader = new GLTFLoader();
-      gltfLoader.setDRACOLoader(dracoLoader);
-
-      const pivot = new THREE.Group();
-      scene.add(pivot);
-
-      gltfLoader.load(
-        'models/iphone15pro.glb',
-        (gltf) => {
-          const model = gltf.scene;
-
-          // Center & normalize scale for balanced hero proportions
-          const box = new THREE.Box3().setFromObject(model);
-          const size = new THREE.Vector3();
-          const center = new THREE.Vector3();
-          box.getSize(size);
-          box.getCenter(center);
-          model.position.sub(center);
-
-          const scale = 2.65 / Math.max(size.x, size.y, size.z);
-          model.scale.setScalar(scale);
-
-          model.traverse((child) => {
-            if (!child.isMesh) return;
-            if (child.name === 'xXDHkMplTIDAXLN' || (child.material && child.material.name === 'pIJKfZsazmcpEiU')) {
-              screenMat = child.material.clone();
-              child.material = screenMat;
-            }
-          });
-
-          applyScreen('dark');
-
-          // Straight-on, upright, completely locked hero presentation
-          pivot.add(model);
-          pivot.rotation.y = Math.PI;
-          pivot.rotation.x = 0;
-          pivot.rotation.z = 0;
-
-          if (loaderEl) loaderEl.classList.add('hidden');
-        },
-        undefined,
-        () => {
-          if (loaderEl) loaderEl.innerHTML = '<span>Preview unavailable — <a href="screenshots/home-dark.png" style="color:var(--accent)">view screenshot</a></span>';
-        }
-      );
-
-      const ro = new ResizeObserver(() => {
-        const w = stage.clientWidth;
-        const h = stage.clientHeight;
-        if (w > 0 && h > 0) {
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        }
-      });
-      ro.observe(stage);
-
-      const animate = () => {
-        requestAnimationFrame(animate);
-        controls.update();
-        renderer.render(scene, camera);
-      };
-      animate();
-    } catch {
-      if (loaderEl) loaderEl.innerHTML = '<span>WebGL not available</span>';
-    }
-  </script>
-  <script>
     // Subtle compositor-only scroll reveal
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
